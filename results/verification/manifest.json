@@ -1,0 +1,60 @@
+{
+  "executed_at_utc": "2026-11-29T04:33:11.360443+00:00",
+  "python": "3.12.0",
+  "packages": {
+    "aquacrop": "3.1.2",
+    "gymnasium": "1.4.0",
+    "stable-baselines3": "2.9.2",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "pytest": "9.2.0"
+  },
+  "seasons": [
+    "2021-2022",
+    "2022-2023",
+    "2023-2024"
+  ],
+  "policies": [
+    "no_irrigation",
+    "excessive",
+    "fixed_schedule",
+    "moisture_threshold"
+  ],
+  "seed": 42,
+  "episodes": 24,
+  "simulated_days": 2400,
+  "held_out_seasons_simulated": false,
+  "protected_files_unchanged": true,
+  "sha256": {
+    "src/environment/__init__.py": "235d9dc27c4c4c66c526d12fb6eaf6a28aef948a6798c150a90a061ebfa988f0",
+    "src/environment/aquacrop_adapter.py": "9d45ba9e462d246bb5d9ecc4808b502b671912e81f1d60718aa63a7d34031405",
+    "src/environment/irrigation_env.py": "ad1f4552354689c376c70299b54e1fb0cef063550a1ec9091dbd7d961db63b1f",
+    "src/environment/weather.py": "8614163598b6735e51c78df7d2032a8c45bded30c03d3c18a7bbd71b6dee5c20",
+    "configs/crop-resolved.json": "0ac68498ad36d65686a6e083c22b1b4fcfe61da49318512662fde7cfb253639a",
+    "configs/crop.yaml": "4bf1b5143fac38711ebf976c178947f61dfc037d967ca3f44086fd07f3a51569",
+    "configs/environment.yaml": "0e8237ec67d17b080590390e3277d9c18e1321f87a128f1682d8e8a94cc1a8ee",
+    "data/AZMet-Yuma Valley-Daily-Data-2020-01-01-to-2026-11-27.csv": "414a957ad88484f2475016f80a8584ddcce533396892b91c07cf8e78eba835a5",
+    "data/processed/weather.csv": "14651fcd3c5b37023d7fb3873f4ce109504b32d4cdf0ef036c6a86c661c4b8e8",
+    "data/processed/quality_report.json": "5c621835edd721ecee28ad4607434d46424a6f5a3924f7365107a0d5d9ce5084",
+    "tests/test_environment.py": "5fc80d4348dbb7b2d15b3600918e092978e71317977f46b810e42d6fbba84401",
+    "scripts/validate_environment.py": "0adf239ca807d780bea5e0f0071500138a75074015147f2d7be43584e4924499",
+    "requirements.txt": "c1539c8e0c092437b1f2ec577c6bbe9cd4c498da25e1c8c2a84ce92fc3ed6b24",
+    "README.md": "322ac119007c493e19a9d255960ca51111ebaffb50d295652ca780e3b1b515c9",
+    "docs/stage-1-environment.md": "382145a89705ea8691ffc4d27ae757a4884f7aa71bce49b507477596366d60ad",
+    "docs/stage-1-enviorment.md": "0f8bd0ea835e248f337f5f97a3c6294229d0927a1d71d59b026fae1d4a85350a"
+  },
+  "processed_weather_reproduced": true,
+  "resolved_crop_snapshot_matches": true,
+  "checks": [
+    "finite bounded observations",
+    "weather alignment",
+    "one model per episode",
+    "reward recomputation",
+    "cumulative irrigation",
+    "named AquaCrop output agreement",
+    "soil saturation and root bounds",
+    "exact repeated daily trajectories"
+  ],
+  "water_stress_days_definition": "count of end-of-day depletion proxy > 0",
+  "aggregation": "unweighted season means and sample standard deviations (ddof=1); pooled efficiency is sum biomass / sum irrigation"
+}

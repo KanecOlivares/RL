@@ -1,0 +1,13 @@
+season,policy,exact_match,days
+2021-2022,no_irrigation,True,100
+2021-2022,excessive,True,100
+2021-2022,fixed_schedule,True,100
+2021-2022,moisture_threshold,True,100
+2022-2023,no_irrigation,True,100
+2022-2023,excessive,True,100
+2022-2023,fixed_schedule,True,100
+2022-2023,moisture_threshold,True,100
+2023-2024,no_irrigation,True,100
+2023-2024,excessive,True,100
+2023-2024,fixed_schedule,True,100
+2023-2024,moisture_threshold,True,100
