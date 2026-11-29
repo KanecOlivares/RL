@@ -1,0 +1,8 @@
+max_episode_days: 120
+max_irrigation_mm: 20.0
+reward:
+  growth_weight: 1.0
+  irrigation_weight: 0.1
+  stress_weight: 0.2
+  biomass_scale_t_ha: 0.1
+  stress_threshold: 0.3

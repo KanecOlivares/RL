@@ -1,0 +1,35 @@
+{
+  "source": "AZMet-Yuma Valley-Daily-Data-2020-01-01-to-2026-11-27.csv",
+  "rows_raw": 2523,
+  "reference_et_column": "eto_pen_mon",
+  "invalid_dates": [
+    "2020-10-14",
+    "2020-12-02"
+  ],
+  "review_flagged_dates": [
+    "2025-09-12",
+    "2025-10-28",
+    "2026-06-16"
+  ],
+  "missing_raw_dates": [],
+  "et_floor_dates": [],
+  "rows_processed": 2518,
+  "seasons": {
+    "train": [
+      "2021-2022",
+      "2022-2023",
+      "2023-2024"
+    ],
+    "validation": [
+      "2024-2025"
+    ],
+    "test": [
+      "2025-2026"
+    ]
+  },
+  "excluded_seasons": {
+    "2020-2021": [
+      "2020-12-02"
+    ]
+  }
+}
