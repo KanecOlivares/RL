@@ -52,55 +52,29 @@ python -m pytest -q
 
 Each run writes its effective configuration, learning metrics, trajectories,
 checkpoints, and plots under `results/experiments/`. See the
-[Stage 2 guide](docs/stage-2-agent.md) for evaluation, resuming training,
+[Stage 2 guide](docs/stage2/stage-2-agent.md) for evaluation, resuming training,
 TensorBoard, and metric definitions.
 
-## Stage 3: Training, Logging & Visualization
+## Stage 3: PPO baseline training and analysis
 
-**Objective:** Understand how the agent learns, how its irrigation decisions evolve, and what may explain its behavior.
+Stages 3.1–3.3 ran the seed-42 CPU control for 102,400 training steps and
+evaluated 11 fixed checkpoints on the same three complete training seasons.
+The analysis compares sampled training episodes, deterministic checkpoint
+rollouts, and the four compatible Stage 1 diagnostic policies. It also
+measures how deterministic actions respond to changes in each observation.
 
-### Training
+```sh
+python -m scripts.train --config configs/experiments/ppo_baseline_v1.yaml
+# Set RUN to the directory printed by the training command.
+python -m scripts.evaluate_checkpoints --run "$RUN"
+python -m scripts.analyze_experiment --run "$RUN"
+```
 
-- [ ] Train across multiple historical growing seasons, reserving separate seasons for validation and final testing.
-- [ ] Establish an initial PPO configuration as the reference experiment.
-- [ ] Record intermediate checkpoints to compare early, intermediate, and late policies.
-- [ ] Experiment with reward weights and selected PPO hyperparameters using validation seasons; change one major factor at a time where practical.
-- [ ] Record configuration, data split, seed, and results for every experiment.
-
-### Logging
-
-Use structured daily and episode-level logs (CSV or similar) and TensorBoard for training diagnostics.
-
-| Daily simulation logs | Episode / training logs |
-| --- | --- |
-| Date, weather, growth stage | Episode return and reward components |
-| Soil water before and after action | Total irrigation and final simulated growth |
-| Irrigation action (mm) | Water-stress days and total drainage |
-| Growth increment, stress, drainage | PPO policy/value losses, entropy, approximate KL |
-| Individual reward components | Training steps, seed, checkpoint and run ID |
-
-### Visualization
-
-- [ ] Plot episode rewards against training steps to observe learning progression.
-- [ ] Plot total irrigation, final growth, and stress days throughout training.
-- [ ] Plot daily irrigation decisions alongside rainfall, soil water, and evapotranspiration.
-- [ ] Plot individual reward components to identify what drives changes in total reward.
-- [ ] Compare early, intermediate, and late checkpoints on the same validation weather and soil conditions.
-- [ ] Visualize irrigation versus growth to identify the water–growth trade-off.
-
-### Behavioral Analysis
-
-Investigate the following questions rather than relying solely on increasing rewards:
-
-- Is the agent learning to irrigate less while maintaining growth?
-- Does irrigation change when soil moisture is low or weather conditions change?
-- Does the agent adapt its behavior across growth stages?
-- Is the agent applying water unnecessarily, exploiting the reward function, or settling on a nearly constant action?
-- Which reward components appear to encourage or discourage these behaviors?
-
-Use controlled validation rollouts that vary one observation or weather condition at a time, where physically meaningful, and compare reward-weight experiments to test possible explanations. Correlations and plots alone do not establish why a policy behaves a certain way.
-
-**Deliverable:** Trained model checkpoints, reproducible experiment logs, learning curves, and a documented analysis of the agent's behavior.
+Run the last command alone to regenerate figures and tables from an existing
+run and its recorded evaluation batch. See the
+[Stage 3 protocol](docs/stage-3-experiments.md) for commands, schemas, and
+metric definitions, and the [baseline research report](reports/2026-11-29-ppo-baseline-v1.md)
+for measured findings.
 
 ## Stage 4: Evaluation & Experimentation
 
@@ -135,12 +109,12 @@ intelligent-irrigation/
 ├── src/
 │   ├── environment/    # Gymnasium and crop simulator integration
 │   ├── agents/         # PPO and baseline irrigation policies
-│   └── utils/          # Logging, metrics and data utilities
+│   └── analysis/       # Experiment integrity, statistics and figures
 ├── scripts/             # Data preparation, training and evaluation
 ├── tests/               # Environment and pipeline validation
-├── experiments/         # Run configurations and analysis notes
+├── reports/             # Dated research findings
 └── results/
-    ├── models/          # Saved policies and checkpoints
+    ├── experiments/     # Run configuration, logs, policies and analysis
     ├── logs/            # Daily and episode-level records
     └── plots/           # Training and evaluation figures
 ```

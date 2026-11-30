@@ -1,0 +1,1017 @@
+{
+  "run_id": "ppo_baseline_v1_20261130T015047Z_h0gjflqa",
+  "training_seed": 42,
+  "training_seed_count": 1,
+  "cross_seed_variability": null,
+  "integrity_passed": true,
+  "training": {
+    "actual_timesteps": 102400,
+    "optimization_cycles": 100,
+    "training_wall_seconds": 110.28992366600141,
+    "completed_episodes": 1024,
+    "incomplete_episode": null,
+    "sampled_episodes_by_season": {
+      "2021-2022": 342,
+      "2023-2024": 346,
+      "2022-2023": 336
+    },
+    "failures": []
+  },
+  "training_period_edges": [
+    0,
+    20480,
+    40960,
+    61440,
+    81920,
+    102400
+  ],
+  "training_period_means": [
+    {
+      "period": 1,
+      "metric": "action_std",
+      "count": 204,
+      "mean": 0.65313750161
+    },
+    {
+      "period": 1,
+      "metric": "biomass_per_irrigation",
+      "count": 204,
+      "mean": 0.005669645201
+    },
+    {
+      "period": 1,
+      "metric": "episode_days",
+      "count": 204,
+      "mean": 100.0
+    },
+    {
+      "period": 1,
+      "metric": "final_biomass_t_ha",
+      "count": 204,
+      "mean": 3.612843478988
+    },
+    {
+      "period": 1,
+      "metric": "lower_saturation_fraction",
+      "count": 204,
+      "mean": 0.317352941176
+    },
+    {
+      "period": 1,
+      "metric": "max_action",
+      "count": 204,
+      "mean": 0.997294984612
+    },
+    {
+      "period": 1,
+      "metric": "mean_action",
+      "count": 204,
+      "mean": -0.317494691464
+    },
+    {
+      "period": 1,
+      "metric": "mean_soil_water_fraction",
+      "count": 204,
+      "mean": 0.975810455065
+    },
+    {
+      "period": 1,
+      "metric": "min_action",
+      "count": 204,
+      "mean": -1.0
+    },
+    {
+      "period": 1,
+      "metric": "total_drainage_mm",
+      "count": 204,
+      "mean": 435.128061440753
+    },
+    {
+      "period": 1,
+      "metric": "total_growth_reward",
+      "count": 204,
+      "mean": 36.128434789876
+    },
+    {
+      "period": 1,
+      "metric": "total_irrigation_mm",
+      "count": 204,
+      "mean": 682.505308536176
+    },
+    {
+      "period": 1,
+      "metric": "total_irrigation_penalty",
+      "count": 204,
+      "mean": 3.412526542681
+    },
+    {
+      "period": 1,
+      "metric": "total_precipitation_mm",
+      "count": 204,
+      "mean": 27.625490196078
+    },
+    {
+      "period": 1,
+      "metric": "total_reward",
+      "count": 204,
+      "mean": 32.619092806656
+    },
+    {
+      "period": 1,
+      "metric": "total_stress_penalty",
+      "count": 204,
+      "mean": 0.096815440539
+    },
+    {
+      "period": 1,
+      "metric": "upper_saturation_fraction",
+      "count": 204,
+      "mean": 0.075784313725
+    },
+    {
+      "period": 1,
+      "metric": "water_stress_days",
+      "count": 204,
+      "mean": 2.142156862745
+    },
+    {
+      "period": 2,
+      "metric": "action_std",
+      "count": 205,
+      "mean": 0.540770197437
+    },
+    {
+      "period": 2,
+      "metric": "biomass_per_irrigation",
+      "count": 205,
+      "mean": 0.009804195771
+    },
+    {
+      "period": 2,
+      "metric": "episode_days",
+      "count": 205,
+      "mean": 100.0
+    },
+    {
+      "period": 2,
+      "metric": "final_biomass_t_ha",
+      "count": 205,
+      "mean": 3.73521676699
+    },
+    {
+      "period": 2,
+      "metric": "lower_saturation_fraction",
+      "count": 205,
+      "mean": 0.503658536585
+    },
+    {
+      "period": 2,
+      "metric": "max_action",
+      "count": 205,
+      "mean": 0.978060492364
+    },
+    {
+      "period": 2,
+      "metric": "mean_action",
+      "count": 205,
+      "mean": -0.603386446238
+    },
+    {
+      "period": 2,
+      "metric": "mean_soil_water_fraction",
+      "count": 205,
+      "mean": 0.928187487341
+    },
+    {
+      "period": 2,
+      "metric": "min_action",
+      "count": 205,
+      "mean": -1.0
+    },
+    {
+      "period": 2,
+      "metric": "total_drainage_mm",
+      "count": 205,
+      "mean": 170.775129674774
+    },
+    {
+      "period": 2,
+      "metric": "total_growth_reward",
+      "count": 205,
+      "mean": 37.352167669903
+    },
+    {
+      "period": 2,
+      "metric": "total_irrigation_mm",
+      "count": 205,
+      "mean": 396.613553762436
+    },
+    {
+      "period": 2,
+      "metric": "total_irrigation_penalty",
+      "count": 205,
+      "mean": 1.983067768812
+    },
+    {
+      "period": 2,
+      "metric": "total_precipitation_mm",
+      "count": 205,
+      "mean": 25.218048780488
+    },
+    {
+      "period": 2,
+      "metric": "total_reward",
+      "count": 205,
+      "mean": 35.098895593084
+    },
+    {
+      "period": 2,
+      "metric": "total_stress_penalty",
+      "count": 205,
+      "mean": 0.270204308007
+    },
+    {
+      "period": 2,
+      "metric": "upper_saturation_fraction",
+      "count": 205,
+      "mean": 0.023268292683
+    },
+    {
+      "period": 2,
+      "metric": "water_stress_days",
+      "count": 205,
+      "mean": 7.063414634146
+    },
+    {
+      "period": 3,
+      "metric": "action_std",
+      "count": 205,
+      "mean": 0.499458401716
+    },
+    {
+      "period": 3,
+      "metric": "biomass_per_irrigation",
+      "count": 205,
+      "mean": 0.011678200188
+    },
+    {
+      "period": 3,
+      "metric": "episode_days",
+      "count": 205,
+      "mean": 100.0
+    },
+    {
+      "period": 3,
+      "metric": "final_biomass_t_ha",
+      "count": 205,
+      "mean": 3.747035693514
+    },
+    {
+      "period": 3,
+      "metric": "lower_saturation_fraction",
+      "count": 205,
+      "mean": 0.558585365854
+    },
+    {
+      "period": 3,
+      "metric": "max_action",
+      "count": 205,
+      "mean": 0.955538938976
+    },
+    {
+      "period": 3,
+      "metric": "mean_action",
+      "count": 205,
+      "mean": -0.673392279772
+    },
+    {
+      "period": 3,
+      "metric": "mean_soil_water_fraction",
+      "count": 205,
+      "mean": 0.923765785015
+    },
+    {
+      "period": 3,
+      "metric": "min_action",
+      "count": 205,
+      "mean": -1.0
+    },
+    {
+      "period": 3,
+      "metric": "total_drainage_mm",
+      "count": 205,
+      "mean": 103.700908003225
+    },
+    {
+      "period": 3,
+      "metric": "total_growth_reward",
+      "count": 205,
+      "mean": 37.470356935142
+    },
+    {
+      "period": 3,
+      "metric": "total_irrigation_mm",
+      "count": 205,
+      "mean": 326.607720227503
+    },
+    {
+      "period": 3,
+      "metric": "total_irrigation_penalty",
+      "count": 205,
+      "mean": 1.633038601138
+    },
+    {
+      "period": 3,
+      "metric": "total_precipitation_mm",
+      "count": 205,
+      "mean": 28.030731707317
+    },
+    {
+      "period": 3,
+      "metric": "total_reward",
+      "count": 205,
+      "mean": 35.703441183132
+    },
+    {
+      "period": 3,
+      "metric": "total_stress_penalty",
+      "count": 205,
+      "mean": 0.133877150873
+    },
+    {
+      "period": 3,
+      "metric": "upper_saturation_fraction",
+      "count": 205,
+      "mean": 0.01556097561
+    },
+    {
+      "period": 3,
+      "metric": "water_stress_days",
+      "count": 205,
+      "mean": 4.521951219512
+    },
+    {
+      "period": 4,
+      "metric": "action_std",
+      "count": 205,
+      "mean": 0.438532645037
+    },
+    {
+      "period": 4,
+      "metric": "biomass_per_irrigation",
+      "count": 205,
+      "mean": 0.014882971469
+    },
+    {
+      "period": 4,
+      "metric": "episode_days",
+      "count": 205,
+      "mean": 100.0
+    },
+    {
+      "period": 4,
+      "metric": "final_biomass_t_ha",
+      "count": 205,
+      "mean": 3.739089576181
+    },
+    {
+      "period": 4,
+      "metric": "lower_saturation_fraction",
+      "count": 205,
+      "mean": 0.61956097561
+    },
+    {
+      "period": 4,
+      "metric": "max_action",
+      "count": 205,
+      "mean": 0.905889170926
+    },
+    {
+      "period": 4,
+      "metric": "mean_action",
+      "count": 205,
+      "mean": -0.744873368641
+    },
+    {
+      "period": 4,
+      "metric": "mean_soil_water_fraction",
+      "count": 205,
+      "mean": 0.871883110519
+    },
+    {
+      "period": 4,
+      "metric": "min_action",
+      "count": 205,
+      "mean": -1.0
+    },
+    {
+      "period": 4,
+      "metric": "total_drainage_mm",
+      "count": 205,
+      "mean": 45.177822100669
+    },
+    {
+      "period": 4,
+      "metric": "total_growth_reward",
+      "count": 205,
+      "mean": 37.390895761806
+    },
+    {
+      "period": 4,
+      "metric": "total_irrigation_mm",
+      "count": 205,
+      "mean": 255.126631359252
+    },
+    {
+      "period": 4,
+      "metric": "total_irrigation_penalty",
+      "count": 205,
+      "mean": 1.275633156796
+    },
+    {
+      "period": 4,
+      "metric": "total_precipitation_mm",
+      "count": 205,
+      "mean": 28.069756097561
+    },
+    {
+      "period": 4,
+      "metric": "total_reward",
+      "count": 205,
+      "mean": 35.933910137772
+    },
+    {
+      "period": 4,
+      "metric": "total_stress_penalty",
+      "count": 205,
+      "mean": 0.181352467238
+    },
+    {
+      "period": 4,
+      "metric": "upper_saturation_fraction",
+      "count": 205,
+      "mean": 0.008829268293
+    },
+    {
+      "period": 4,
+      "metric": "water_stress_days",
+      "count": 205,
+      "mean": 9.082926829268
+    },
+    {
+      "period": 5,
+      "metric": "action_std",
+      "count": 205,
+      "mean": 0.424405506817
+    },
+    {
+      "period": 5,
+      "metric": "biomass_per_irrigation",
+      "count": 205,
+      "mean": 0.015368349674
+    },
+    {
+      "period": 5,
+      "metric": "episode_days",
+      "count": 205,
+      "mean": 100.0
+    },
+    {
+      "period": 5,
+      "metric": "final_biomass_t_ha",
+      "count": 205,
+      "mean": 3.739468633283
+    },
+    {
+      "period": 5,
+      "metric": "lower_saturation_fraction",
+      "count": 205,
+      "mean": 0.616634146341
+    },
+    {
+      "period": 5,
+      "metric": "max_action",
+      "count": 205,
+      "mean": 0.878267110266
+    },
+    {
+      "period": 5,
+      "metric": "mean_action",
+      "count": 205,
+      "mean": -0.75196245072
+    },
+    {
+      "period": 5,
+      "metric": "mean_soil_water_fraction",
+      "count": 205,
+      "mean": 0.864638032221
+    },
+    {
+      "period": 5,
+      "metric": "min_action",
+      "count": 205,
+      "mean": -1.0
+    },
+    {
+      "period": 5,
+      "metric": "total_drainage_mm",
+      "count": 205,
+      "mean": 27.807008590015
+    },
+    {
+      "period": 5,
+      "metric": "total_growth_reward",
+      "count": 205,
+      "mean": 37.394686332834
+    },
+    {
+      "period": 5,
+      "metric": "total_irrigation_mm",
+      "count": 205,
+      "mean": 248.037549279585
+    },
+    {
+      "period": 5,
+      "metric": "total_irrigation_penalty",
+      "count": 205,
+      "mean": 1.240187746398
+    },
+    {
+      "period": 5,
+      "metric": "total_precipitation_mm",
+      "count": 205,
+      "mean": 24.692195121951
+    },
+    {
+      "period": 5,
+      "metric": "total_reward",
+      "count": 205,
+      "mean": 36.019121202467
+    },
+    {
+      "period": 5,
+      "metric": "total_stress_penalty",
+      "count": 205,
+      "mean": 0.135377383969
+    },
+    {
+      "period": 5,
+      "metric": "upper_saturation_fraction",
+      "count": 205,
+      "mean": 0.00712195122
+    },
+    {
+      "period": 5,
+      "metric": "water_stress_days",
+      "count": 205,
+      "mean": 7.20487804878
+    }
+  ],
+  "optimization_metrics": [
+    {
+      "metric": "train/policy_gradient_loss",
+      "min": -0.006932540983,
+      "max": 0.000671827393,
+      "first": -0.002803968947,
+      "last": -0.001994752086
+    },
+    {
+      "metric": "train/value_loss",
+      "min": 0.104228950688,
+      "max": 17.45179951787,
+      "first": 12.59656547308,
+      "last": 0.169433798362
+    },
+    {
+      "metric": "train/entropy_loss",
+      "min": -1.424242676049,
+      "max": -0.982217430323,
+      "first": -1.424242676049,
+      "last": -1.005459644645
+    },
+    {
+      "metric": "train/std",
+      "min": 0.645388126373,
+      "max": 1.004620552063,
+      "first": 1.001206994057,
+      "last": 0.656762838364
+    },
+    {
+      "metric": "train/approx_kl",
+      "min": 0.00025761896,
+      "max": 0.0102398265,
+      "first": 0.0035933417,
+      "last": 0.0050209905
+    },
+    {
+      "metric": "train/clip_fraction",
+      "min": 0.0,
+      "max": 0.1123046875,
+      "first": 0.02412109375,
+      "last": 0.03779296875
+    },
+    {
+      "metric": "train/explained_variance",
+      "min": 0.013770997524,
+      "max": 0.997513711452,
+      "first": 0.013770997524,
+      "last": 0.996139347553
+    },
+    {
+      "metric": "train/learning_rate",
+      "min": 0.0003,
+      "max": 0.0003,
+      "first": 0.0003,
+      "last": 0.0003
+    },
+    {
+      "metric": "train/n_updates",
+      "min": 10.0,
+      "max": 1000.0,
+      "first": 10.0,
+      "last": 1000.0
+    },
+    {
+      "metric": "time/iterations",
+      "min": 1.0,
+      "max": 100.0,
+      "first": 1.0,
+      "last": 100.0
+    },
+    {
+      "metric": "time/total_timesteps",
+      "min": 1024.0,
+      "max": 102400.0,
+      "first": 1024.0,
+      "last": 102400.0
+    },
+    {
+      "metric": "time/time_elapsed",
+      "min": 1.0,
+      "max": 110.0,
+      "first": 1.0,
+      "last": 110.0
+    },
+    {
+      "metric": "time/fps",
+      "min": 926.0,
+      "max": 959.0,
+      "first": 936.0,
+      "last": 928.0
+    }
+  ],
+  "evaluation_episodes": 33,
+  "best_observed_mean_checkpoint_return": {
+    "run_id": "ppo_baseline_v1_20261130T015047Z_h0gjflqa",
+    "checkpoint_timestep": 102400,
+    "metric": "total_reward",
+    "count": 3,
+    "mean": 36.230061056236,
+    "median": 36.785802988304,
+    "std": 1.116221847625,
+    "min": 34.945058325326,
+    "q1": 35.865430656815,
+    "q3": 36.872562421691,
+    "max": 36.959321855079
+  },
+  "first_and_last_checkpoint_means": [
+    {
+      "checkpoint_timestep": 0,
+      "metric": "action_std",
+      "count": 3,
+      "mean": 0.00073730028,
+      "std": 6.1833532e-05
+    },
+    {
+      "checkpoint_timestep": 0,
+      "metric": "biomass_per_irrigation",
+      "count": 3,
+      "mean": 0.003202605961,
+      "std": 0.00021707734
+    },
+    {
+      "checkpoint_timestep": 0,
+      "metric": "episode_days",
+      "count": 3,
+      "mean": 100.0,
+      "std": 0.0
+    },
+    {
+      "checkpoint_timestep": 0,
+      "metric": "final_biomass_t_ha",
+      "count": 3,
+      "mean": 3.195968797179,
+      "std": 0.216554193862
+    },
+    {
+      "checkpoint_timestep": 0,
+      "metric": "lower_saturation_fraction",
+      "count": 3,
+      "mean": 0.0,
+      "std": 0.0
+    },
+    {
+      "checkpoint_timestep": 0,
+      "metric": "max_action",
+      "count": 3,
+      "mean": -0.000404134315,
+      "std": 0.001185798985
+    },
+    {
+      "checkpoint_timestep": 0,
+      "metric": "mean_action",
+      "count": 3,
+      "mean": -0.002071429877,
+      "std": 2.3261906e-05
+    },
+    {
+      "checkpoint_timestep": 0,
+      "metric": "mean_soil_water_fraction",
+      "count": 3,
+      "mean": 1.0,
+      "std": 0.0
+    },
+    {
+      "checkpoint_timestep": 0,
+      "metric": "min_action",
+      "count": 3,
+      "mean": -0.003369322823,
+      "std": 8.1626279e-05
+    },
+    {
+      "checkpoint_timestep": 0,
+      "metric": "total_drainage_mm",
+      "count": 3,
+      "mean": 728.930978040601,
+      "std": 39.622898828797
+    },
+    {
+      "checkpoint_timestep": 0,
+      "metric": "total_growth_reward",
+      "count": 3,
+      "mean": 31.959687971792,
+      "std": 2.165541938615
+    },
+    {
+      "checkpoint_timestep": 0,
+      "metric": "total_irrigation_mm",
+      "count": 3,
+      "mean": 997.928570122652,
+      "std": 0.023261905917
+    },
+    {
+      "checkpoint_timestep": 0,
+      "metric": "total_irrigation_penalty",
+      "count": 3,
+      "mean": 4.989642850613,
+      "std": 0.00011630953
+    },
+    {
+      "checkpoint_timestep": 0,
+      "metric": "total_precipitation_mm",
+      "count": 3,
+      "mean": 26.466666666667,
+      "std": 33.200050200765
+    },
+    {
+      "checkpoint_timestep": 0,
+      "metric": "total_reward",
+      "count": 3,
+      "mean": 26.970045121178,
+      "std": 2.165652157777
+    },
+    {
+      "checkpoint_timestep": 0,
+      "metric": "total_stress_penalty",
+      "count": 3,
+      "mean": 0.0,
+      "std": 0.0
+    },
+    {
+      "checkpoint_timestep": 0,
+      "metric": "upper_saturation_fraction",
+      "count": 3,
+      "mean": 0.0,
+      "std": 0.0
+    },
+    {
+      "checkpoint_timestep": 0,
+      "metric": "water_stress_days",
+      "count": 3,
+      "mean": 0.0,
+      "std": 0.0
+    },
+    {
+      "checkpoint_timestep": 102400,
+      "metric": "action_std",
+      "count": 3,
+      "mean": 0.298071164291,
+      "std": 0.038652240122
+    },
+    {
+      "checkpoint_timestep": 102400,
+      "metric": "biomass_per_irrigation",
+      "count": 3,
+      "mean": 0.017967010707,
+      "std": 0.005002131999
+    },
+    {
+      "checkpoint_timestep": 102400,
+      "metric": "episode_days",
+      "count": 3,
+      "mean": 100.0,
+      "std": 0.0
+    },
+    {
+      "checkpoint_timestep": 102400,
+      "metric": "final_biomass_t_ha",
+      "count": 3,
+      "mean": 3.742232990891,
+      "std": 0.10549488882
+    },
+    {
+      "checkpoint_timestep": 102400,
+      "metric": "lower_saturation_fraction",
+      "count": 3,
+      "mean": 0.476666666667,
+      "std": 0.143643076176
+    },
+    {
+      "checkpoint_timestep": 102400,
+      "metric": "max_action",
+      "count": 3,
+      "mean": 0.398389309645,
+      "std": 0.209107260014
+    },
+    {
+      "checkpoint_timestep": 102400,
+      "metric": "mean_action",
+      "count": 3,
+      "mean": -0.781404888642,
+      "std": 0.057196712889
+    },
+    {
+      "checkpoint_timestep": 102400,
+      "metric": "mean_soil_water_fraction",
+      "count": 3,
+      "mean": 0.790380777233,
+      "std": 0.041059283931
+    },
+    {
+      "checkpoint_timestep": 102400,
+      "metric": "min_action",
+      "count": 3,
+      "mean": -1.0,
+      "std": 0.0
+    },
+    {
+      "checkpoint_timestep": 102400,
+      "metric": "total_drainage_mm",
+      "count": 3,
+      "mean": 4.949363697899,
+      "std": 3.873706685349
+    },
+    {
+      "checkpoint_timestep": 102400,
+      "metric": "total_growth_reward",
+      "count": 3,
+      "mean": 37.422329908911,
+      "std": 1.054948888201
+    },
+    {
+      "checkpoint_timestep": 102400,
+      "metric": "total_irrigation_mm",
+      "count": 3,
+      "mean": 218.595111357669,
+      "std": 57.196712889385
+    },
+    {
+      "checkpoint_timestep": 102400,
+      "metric": "total_irrigation_penalty",
+      "count": 3,
+      "mean": 1.092975556788,
+      "std": 0.285983564447
+    },
+    {
+      "checkpoint_timestep": 102400,
+      "metric": "total_precipitation_mm",
+      "count": 3,
+      "mean": 26.466666666667,
+      "std": 33.200050200765
+    },
+    {
+      "checkpoint_timestep": 102400,
+      "metric": "total_reward",
+      "count": 3,
+      "mean": 36.230061056236,
+      "std": 1.116221847625
+    },
+    {
+      "checkpoint_timestep": 102400,
+      "metric": "total_stress_penalty",
+      "count": 3,
+      "mean": 0.099293295886,
+      "std": 0.076997977943
+    },
+    {
+      "checkpoint_timestep": 102400,
+      "metric": "upper_saturation_fraction",
+      "count": 3,
+      "mean": 0.0,
+      "std": 0.0
+    },
+    {
+      "checkpoint_timestep": 102400,
+      "metric": "water_stress_days",
+      "count": 3,
+      "mean": 18.666666666667,
+      "std": 12.583057392118
+    }
+  ],
+  "evaluation_terminations": [
+    {
+      "checkpoint_timestep": 0,
+      "termination_reason": "maturity",
+      "count": 3
+    },
+    {
+      "checkpoint_timestep": 10240,
+      "termination_reason": "maturity",
+      "count": 3
+    },
+    {
+      "checkpoint_timestep": 20480,
+      "termination_reason": "maturity",
+      "count": 3
+    },
+    {
+      "checkpoint_timestep": 30720,
+      "termination_reason": "maturity",
+      "count": 3
+    },
+    {
+      "checkpoint_timestep": 40960,
+      "termination_reason": "maturity",
+      "count": 3
+    },
+    {
+      "checkpoint_timestep": 51200,
+      "termination_reason": "maturity",
+      "count": 3
+    },
+    {
+      "checkpoint_timestep": 61440,
+      "termination_reason": "maturity",
+      "count": 3
+    },
+    {
+      "checkpoint_timestep": 71680,
+      "termination_reason": "maturity",
+      "count": 3
+    },
+    {
+      "checkpoint_timestep": 81920,
+      "termination_reason": "maturity",
+      "count": 3
+    },
+    {
+      "checkpoint_timestep": 92160,
+      "termination_reason": "maturity",
+      "count": 3
+    },
+    {
+      "checkpoint_timestep": 102400,
+      "termination_reason": "maturity",
+      "count": 3
+    }
+  ],
+  "season_matched_transitions": {
+    "higher_return_lower_biomass": 2,
+    "higher_return_more_drainage": 8,
+    "higher_return_more_stress_days": 3
+  },
+  "diagnostic_compatibility": {
+    "compatible": true,
+    "checks": {
+      "same_training_seasons": true,
+      "same_weather_hash": true,
+      "same_environment_and_initialization": true,
+      "same_simulator_version": true,
+      "diagnostics_train_only": true,
+      "diagnostic_policy_source": true,
+      "same_precipitation_at_matching_episode_lengths": true
+    },
+    "source": "results/verification"
+  },
+  "rolling_window": 50,
+  "sensitivity_grid_size": 50,
+  "observation_bin_count": 10,
+  "plotted_checkpoints": [
+    0,
+    20480,
+    51200,
+    81920,
+    102400
+  ],
+  "evaluation_batch": "checkpoints_20261130T015311Z_yw2_kkkq"
+}

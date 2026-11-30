@@ -1,5 +1,6 @@
 """Train or resume a configured PPO irrigation agent."""
 import argparse
+from collections import Counter
 from contextlib import ExitStack
 from datetime import datetime, timezone
 from hashlib import sha256
@@ -9,6 +10,7 @@ from pathlib import Path
 import platform
 import subprocess
 import sys
+from time import perf_counter
 
 if __package__ in (None, ''):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -73,9 +75,22 @@ def train(config_path=DEFAULT_CONFIG, *, timesteps=None, seed=None, resume=None,
                 writers[key] = csv_writer(file, fields)
         callback = TrainingCallback(experiment['seed'], checkpoints, training['checkpoint_freq'],
                                     writers.get('daily_trajectories'), writers.get('episode_metrics'))
-        model.learn(total_timesteps=training['total_timesteps'], reset_num_timesteps=resume is None,
-                    callback=callback, log_interval=None)
-        model.save(checkpoints / 'final_model.zip')
+        start_training = perf_counter()
+        try:
+            model.learn(total_timesteps=training['total_timesteps'], reset_num_timesteps=resume is None,
+                        callback=callback, log_interval=None)
+            training_wall_seconds = perf_counter() - start_training
+            model.save(checkpoints / 'final_model.zip')
+        except BaseException as error:
+            (run / 'failure.json').write_text(json.dumps({
+                'exception': type(error).__name__, 'message': str(error),
+                'training_wall_seconds': perf_counter() - start_training,
+                'ending_timestep': model.num_timesteps, 'optimization_cycles_logged': callback.completed_cycles,
+                'completed_episodes': callback.completed_episodes,
+                'incomplete_episode': callback.incomplete_episode,
+                'completed_episodes_by_season': dict(callback.completed_seasons),
+            }, indent=2) + '\n')
+            raise
 
     # SB3 puts every logger format in the same directory. Move its CSV into logs.
     (Path(tensorboard_dir or logs) / 'progress.csv').rename(logs / 'ppo_metrics.csv')
@@ -92,6 +107,10 @@ def train(config_path=DEFAULT_CONFIG, *, timesteps=None, seed=None, resume=None,
         'optimization_cycles': callback.completed_cycles,
         'cumulative_optimization_epochs': int(ppo_metrics['train/n_updates'].iloc[-1]),
         'completed_episodes': callback.completed_episodes, 'incomplete_episode': callback.incomplete_episode,
+        'completed_episodes_by_season': dict(callback.completed_seasons),
+        'sampled_episodes_by_season': dict(callback.completed_seasons + Counter(
+            [callback.incomplete_episode['season']] if callback.incomplete_episode else [])),
+        'training_wall_seconds': training_wall_seconds, 'failures': [],
         'resumed_from': str(Path(resume).resolve()) if resume is not None else None,
         'starting_checkpoint': str(initial_path.relative_to(run)),
         'effective_ppo': config['agent'], 'effective_device': str(model.device),
@@ -103,13 +122,19 @@ def train(config_path=DEFAULT_CONFIG, *, timesteps=None, seed=None, resume=None,
             'weather_sha256': sha256(weather_path.read_bytes()).hexdigest(),
         },
         'training_seasons': list(env.seasons),
+        'control_file_sha256': {
+            str(path.relative_to(ROOT)): sha256(path.read_bytes()).hexdigest()
+            for path in sorted((ROOT / 'src/environment').glob('*.py'))
+            + [ROOT / name for name in ('configs/environment.yaml', 'configs/crop.yaml',
+                                       'configs/crop-resolved.json')]
+        },
         'dependencies': {name: version(name) for name in dependencies},
         'python': platform.python_version(), 'git_commit': git_commit(),
         'started_at_utc': started_at.isoformat(),
     }
-    plot_training(run)
     manifest['completed_at_utc'] = datetime.now(timezone.utc).isoformat()
     (run / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
+    plot_training(run)
     return run
 
 

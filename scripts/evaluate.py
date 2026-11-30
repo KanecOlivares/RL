@@ -18,7 +18,8 @@ from src.environment import IrrigationEnv
 from src.environment.weather import SPLITS
 
 
-def evaluate(model_path, season, *, deterministic=True, seed=None, trajectories=None, output=None):
+def evaluate(model_path, season, *, deterministic=True, seed=None, trajectories=None, output=None,
+             plot=True, experiment_id=None, environment=None):
     development_seasons = {
         f'{year}-{year + 1}': split for split in ('train', 'validation') for year in SPLITS[split]
     }
@@ -60,13 +61,16 @@ def evaluate(model_path, season, *, deterministic=True, seed=None, trajectories=
         csv_writer(file, EPISODE_FIELDS).writerow(summarize_episode(days, seed))
     (rollout / 'manifest.json').write_text(json.dumps({
         'checkpoint': str(model_path), 'checkpoint_timestep': model.num_timesteps,
+        'model_id': model_path.stem, 'experiment_id': experiment_id, 'environment': environment,
         'season': season, 'split': env.split, 'mode': mode, 'seed': seed,
+        'episode_days': len(days), 'termination_reason': days[-1]['termination_reason'],
         'daily_trajectories': trajectories,
     }, indent=2) + '\n')
     if trajectories:
         with (rollout / 'daily_trajectories.csv').open('w', newline='') as file:
             csv_writer(file, DAILY_FIELDS).writerows(days)
-        plot_rollout(rollout, mode)
+        if plot:
+            plot_rollout(rollout, mode)
     return rollout
 
 

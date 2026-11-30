@@ -1,4 +1,6 @@
 """SB3 hooks for trajectory logging and post-update checkpoints."""
+from collections import Counter
+
 from stable_baselines3.common.callbacks import BaseCallback
 
 from .metrics import daily_row, summarize_episode
@@ -14,6 +16,7 @@ class TrainingCallback(BaseCallback):
         self.daily_writer = daily_writer
         self.episode_writer = episode_writer
         self.completed_episodes = 0
+        self.completed_seasons = Counter()
         self.episode = []
         self.completed_cycles = 0
         self.pending_update = False
@@ -41,6 +44,7 @@ class TrainingCallback(BaseCallback):
             if self.episode_writer is not None:
                 self.episode_writer.writerow(summarize_episode(self.episode, self.seed))
             self.completed_episodes += 1
+            self.completed_seasons[row['season']] += 1
             self.episode.clear()
         return True
 
