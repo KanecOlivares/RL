@@ -10,3 +10,4 @@ __pycache__/
 !/docs/stage3/ppo-followup.md
 !/reports/2026-11-29-ppo-convergence.md
 !/reports/2026-11-29-ppo-reproducibility.md
+!/docs/reports/research-analysis/*.md
