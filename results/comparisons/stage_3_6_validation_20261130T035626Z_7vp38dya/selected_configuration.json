@@ -1,0 +1,485 @@
+{
+  "protocol_version": "stage-3.6-v1",
+  "protocol_sha256": "74a005b71e83417a01c0f139a62cfbdcfd428dafc059cf85b4971e1897033b1f",
+  "validation_season": "2024-2025",
+  "selected_at_utc": "2026-11-30T03:56:29.659841+00:00",
+  "git_commit": "12ed5bdcea0ac32d9668e3cebbe185965d1cd0ab",
+  "common_reference_reward": {
+    "growth_weight": 1.0,
+    "irrigation_weight": 0.1,
+    "stress_weight": 0.2,
+    "biomass_scale_t_ha": 0.1,
+    "stress_threshold": 0.3
+  },
+  "selection_criteria": {
+    "version": "stage-3.6-v1",
+    "validation_season": "2024-2025",
+    "evaluation_seed": 42,
+    "mode": "deterministic",
+    "training_timesteps": 102400,
+    "training_seeds": [
+      42,
+      123,
+      456
+    ],
+    "configurations": {
+      "Control": {
+        "irrigation_weight": 0.1,
+        "gamma": 0.99,
+        "ent_coef": 0.0
+      },
+      "E1B": {
+        "irrigation_weight": 0.3,
+        "gamma": 0.99,
+        "ent_coef": 0.0
+      },
+      "E1C": {
+        "irrigation_weight": 0.5,
+        "gamma": 0.99,
+        "ent_coef": 0.0
+      }
+    },
+    "diagnostics": [
+      "no_irrigation",
+      "excessive",
+      "fixed_schedule",
+      "moisture_threshold"
+    ],
+    "biomass_reference": "moisture_threshold",
+    "minimum_biomass_retention_percent": 95.0,
+    "eligibility": "all_training_seeds_valid_and_at_or_above_minimum",
+    "primary_ranking": "lowest_unweighted_mean_irrigation_mm",
+    "irrigation_tie_absolute_tolerance_mm": 1e-09,
+    "tie_breakers": [
+      "highest_minimum_seed_biomass_retention",
+      "highest_mean_common_reference_return",
+      "lowest_sample_irrigation_sd",
+      "original_control_if_tied"
+    ],
+    "unresolved_exact_tie": "report_joint_rank_without_selection",
+    "common_reference_reward": {
+      "growth_weight": 1.0,
+      "irrigation_weight": 0.1,
+      "stress_weight": 0.2,
+      "biomass_scale_t_ha": 0.1,
+      "stress_threshold": 0.3
+    }
+  },
+  "eligibility_results": [
+    {
+      "experiment_id": "E1C",
+      "expected_seeds": 3,
+      "valid_seeds": 3,
+      "qualifying_seeds": 3,
+      "eligible": true,
+      "eligibility_reason": "eligible",
+      "mean_biomass_retention_percent": 99.98570220041633,
+      "minimum_biomass_retention_percent": 99.97823140952457,
+      "mean_irrigation_mm": 248.9640774577856,
+      "irrigation_sample_sd_mm": 4.644854101195016,
+      "mean_common_reference_return": 36.53852319016287,
+      "rank": 1
+    },
+    {
+      "experiment_id": "E1B",
+      "expected_seeds": 3,
+      "valid_seeds": 3,
+      "qualifying_seeds": 3,
+      "eligible": true,
+      "eligibility_reason": "eligible",
+      "mean_biomass_retention_percent": 99.98868052660829,
+      "minimum_biomass_retention_percent": 99.97127780321387,
+      "mean_irrigation_mm": 252.26645155499378,
+      "irrigation_sample_sd_mm": 5.933442610324704,
+      "mean_common_reference_return": 36.93683372385575,
+      "rank": 2
+    },
+    {
+      "experiment_id": "Control",
+      "expected_seeds": 3,
+      "valid_seeds": 3,
+      "qualifying_seeds": 3,
+      "eligible": true,
+      "eligibility_reason": "eligible",
+      "mean_biomass_retention_percent": 99.99992492410375,
+      "minimum_biomass_retention_percent": 99.9995372553076,
+      "mean_irrigation_mm": 259.9930503529807,
+      "irrigation_sample_sd_mm": 6.123949907528566,
+      "mean_common_reference_return": 37.76510584783619,
+      "rank": 3
+    }
+  ],
+  "tie_breaking": [],
+  "known_limitations": [
+    "One validation weather season",
+    "Three independent training seeds",
+    "Simulated dry biomass",
+    "Depletion proxy is a simplified stress measure"
+  ],
+  "status": "selected",
+  "selected_configuration": "E1C",
+  "training_timesteps": 102400,
+  "training_seeds": [
+    42,
+    123,
+    456
+  ],
+  "checkpoints": [
+    {
+      "policy_id": "E1C_42",
+      "experiment_id": "E1C",
+      "training_seed": 42,
+      "run": "results/experiments/ppo_irrigation_weight_050_20261130T023830Z_ai9ez9h1",
+      "checkpoint": "results/experiments/ppo_irrigation_weight_050_20261130T023830Z_ai9ez9h1/checkpoints/model_102400_steps.zip",
+      "checkpoint_sha256": "1072c9738a397682453955a4fba139d35b3d916667599e16c3fecbdb832fcdd6",
+      "policy_sha256": "1631474291d4c085ddb3f1edd555e962f9489c2b79525d45515e1eedadf42289",
+      "effective_training_configuration": {
+        "experiment": {
+          "name": "ppo_irrigation_weight_050",
+          "seed": 42,
+          "device": "cpu"
+        },
+        "environment": {
+          "split": "train",
+          "n_envs": 1
+        },
+        "agent": {
+          "learning_rate": 0.0003,
+          "n_steps": 1024,
+          "batch_size": 64,
+          "n_epochs": 10,
+          "gamma": 0.99,
+          "gae_lambda": 0.95,
+          "clip_range": 0.2,
+          "clip_range_vf": null,
+          "normalize_advantage": true,
+          "ent_coef": 0.0,
+          "vf_coef": 0.5,
+          "max_grad_norm": 0.5,
+          "use_sde": false,
+          "sde_sample_freq": -1,
+          "rollout_buffer_class": null,
+          "rollout_buffer_kwargs": null,
+          "target_kl": null,
+          "stats_window_size": 100,
+          "policy_kwargs": {
+            "net_arch": {
+              "pi": [
+                64,
+                64
+              ],
+              "vf": [
+                64,
+                64
+              ]
+            },
+            "activation_fn": "Tanh"
+          },
+          "verbose": 0,
+          "algorithm": "PPO",
+          "policy": "MlpPolicy"
+        },
+        "training": {
+          "total_timesteps": 102400,
+          "checkpoint_freq": 10240
+        },
+        "logging": {
+          "tensorboard": true,
+          "episode_metrics": true,
+          "daily_trajectories": true,
+          "evaluation_trajectories": true
+        },
+        "reward": {
+          "irrigation_weight": 0.5
+        }
+      },
+      "reward_provenance": "checkpoint",
+      "archived_evaluation": "results/experiments/ppo_irrigation_weight_050_20261130T023830Z_ai9ez9h1/rollouts/checkpoints_20261130T024037Z_8frnmxcw"
+    },
+    {
+      "policy_id": "E1C_123",
+      "experiment_id": "E1C",
+      "training_seed": 123,
+      "run": "results/experiments/ppo_irrigation_weight_050_stage3_seed_123_20261130T030431Z__75lqdcd",
+      "checkpoint": "results/experiments/ppo_irrigation_weight_050_stage3_seed_123_20261130T030431Z__75lqdcd/checkpoints/model_102400_steps.zip",
+      "checkpoint_sha256": "466c98202f2c01b6fcdff2216694845aef1ffb5ad677f204d1dbc35912d38ca0",
+      "policy_sha256": "6b3484c83974a4d49be662b9d664e4865f471b761dc9a5c5fa09363ababc3ecb",
+      "effective_training_configuration": {
+        "experiment": {
+          "name": "ppo_irrigation_weight_050_stage3_seed_123",
+          "seed": 123,
+          "device": "cpu"
+        },
+        "environment": {
+          "split": "train",
+          "n_envs": 1
+        },
+        "agent": {
+          "learning_rate": 0.0003,
+          "n_steps": 1024,
+          "batch_size": 64,
+          "n_epochs": 10,
+          "gamma": 0.99,
+          "gae_lambda": 0.95,
+          "clip_range": 0.2,
+          "clip_range_vf": null,
+          "normalize_advantage": true,
+          "ent_coef": 0.0,
+          "vf_coef": 0.5,
+          "max_grad_norm": 0.5,
+          "use_sde": false,
+          "sde_sample_freq": -1,
+          "rollout_buffer_class": null,
+          "rollout_buffer_kwargs": null,
+          "target_kl": null,
+          "stats_window_size": 100,
+          "policy_kwargs": {
+            "net_arch": {
+              "pi": [
+                64,
+                64
+              ],
+              "vf": [
+                64,
+                64
+              ]
+            },
+            "activation_fn": "Tanh"
+          },
+          "verbose": 0,
+          "algorithm": "PPO",
+          "policy": "MlpPolicy"
+        },
+        "training": {
+          "total_timesteps": 102400,
+          "checkpoint_freq": 10240
+        },
+        "logging": {
+          "tensorboard": true,
+          "episode_metrics": true,
+          "daily_trajectories": true,
+          "evaluation_trajectories": true
+        },
+        "reward": {
+          "irrigation_weight": 0.5
+        }
+      },
+      "reward_provenance": "checkpoint",
+      "archived_evaluation": "results/experiments/ppo_irrigation_weight_050_stage3_seed_123_20261130T030431Z__75lqdcd/rollouts/checkpoints_20261130T030704Z_mwbeyi3n"
+    },
+    {
+      "policy_id": "E1C_456",
+      "experiment_id": "E1C",
+      "training_seed": 456,
+      "run": "results/experiments/ppo_irrigation_weight_050_stage3_seed_456_20261130T030712Z_gkkfywtd",
+      "checkpoint": "results/experiments/ppo_irrigation_weight_050_stage3_seed_456_20261130T030712Z_gkkfywtd/checkpoints/model_102400_steps.zip",
+      "checkpoint_sha256": "3f196511c11a92bf36c772a7a36b59f5394b1d6b401f5612322b089a71f9acdf",
+      "policy_sha256": "6013eb8f9d62dcdef1aa24eab1499754770ee68f6d3c1f29b6d2c5b86e53db28",
+      "effective_training_configuration": {
+        "experiment": {
+          "name": "ppo_irrigation_weight_050_stage3_seed_456",
+          "seed": 456,
+          "device": "cpu"
+        },
+        "environment": {
+          "split": "train",
+          "n_envs": 1
+        },
+        "agent": {
+          "learning_rate": 0.0003,
+          "n_steps": 1024,
+          "batch_size": 64,
+          "n_epochs": 10,
+          "gamma": 0.99,
+          "gae_lambda": 0.95,
+          "clip_range": 0.2,
+          "clip_range_vf": null,
+          "normalize_advantage": true,
+          "ent_coef": 0.0,
+          "vf_coef": 0.5,
+          "max_grad_norm": 0.5,
+          "use_sde": false,
+          "sde_sample_freq": -1,
+          "rollout_buffer_class": null,
+          "rollout_buffer_kwargs": null,
+          "target_kl": null,
+          "stats_window_size": 100,
+          "policy_kwargs": {
+            "net_arch": {
+              "pi": [
+                64,
+                64
+              ],
+              "vf": [
+                64,
+                64
+              ]
+            },
+            "activation_fn": "Tanh"
+          },
+          "verbose": 0,
+          "algorithm": "PPO",
+          "policy": "MlpPolicy"
+        },
+        "training": {
+          "total_timesteps": 102400,
+          "checkpoint_freq": 10240
+        },
+        "logging": {
+          "tensorboard": true,
+          "episode_metrics": true,
+          "daily_trajectories": true,
+          "evaluation_trajectories": true
+        },
+        "reward": {
+          "irrigation_weight": 0.5
+        }
+      },
+      "reward_provenance": "checkpoint",
+      "archived_evaluation": "results/experiments/ppo_irrigation_weight_050_stage3_seed_456_20261130T030712Z_gkkfywtd/rollouts/checkpoints_20261130T030936Z_r8ztwbp7"
+    }
+  ],
+  "weather_dataset_sha256": "14651fcd3c5b37023d7fb3873f4ce109504b32d4cdf0ef036c6a86c661c4b8e8",
+  "environment_configuration_sha256": "0e8237ec67d17b080590390e3277d9c18e1321f87a128f1682d8e8a94cc1a8ee",
+  "environment_control_sha256": {
+    "src/environment/__init__.py": "235d9dc27c4c4c66c526d12fb6eaf6a28aef948a6798c150a90a061ebfa988f0",
+    "src/environment/aquacrop_adapter.py": "9d45ba9e462d246bb5d9ecc4808b502b671912e81f1d60718aa63a7d34031405",
+    "src/environment/irrigation_env.py": "ad1f4552354689c376c70299b54e1fb0cef063550a1ec9091dbd7d961db63b1f",
+    "src/environment/weather.py": "8614163598b6735e51c78df7d2032a8c45bded30c03d3c18a7bbd71b6dee5c20",
+    "configs/environment.yaml": "0e8237ec67d17b080590390e3277d9c18e1321f87a128f1682d8e8a94cc1a8ee",
+    "configs/crop.yaml": "4bf1b5143fac38711ebf976c178947f61dfc037d967ca3f44086fd07f3a51569",
+    "configs/crop-resolved.json": "0ac68498ad36d65686a6e083c22b1b4fcfe61da49318512662fde7cfb253639a",
+    "data/processed/weather.csv": "14651fcd3c5b37023d7fb3873f4ce109504b32d4cdf0ef036c6a86c661c4b8e8",
+    "scripts/validate_environment.py": "0adf239ca807d780bea5e0f0071500138a75074015147f2d7be43584e4924499",
+    "docs/reports/research-analysis/06-experiment-registry.md": "b80d8d5d131311c2338f867c3b4dc1808f72fcd2a66c8ca7ee4846d225a8af38",
+    "configs/experiments/stage_3_6_validation.yaml": "74a005b71e83417a01c0f139a62cfbdcfd428dafc059cf85b4971e1897033b1f"
+  },
+  "mean_validation_irrigation_mm": 248.9640774577856,
+  "individual_seed_validation_metrics": [
+    {
+      "episode_id": 1,
+      "seed": 42,
+      "season": "2024-2025",
+      "start_timestep": null,
+      "end_timestep": null,
+      "episode_days": 100,
+      "termination_reason": "maturity",
+      "total_reward": 31.820745936880243,
+      "total_irrigation_mm": 252.8960844129324,
+      "total_precipitation_mm": 0.0,
+      "final_biomass_t_ha": 3.926282836457771,
+      "total_drainage_mm": 1.361129234525364,
+      "water_stress_days": 64,
+      "mean_soil_water_fraction": 0.686828450289988,
+      "mean_action": -0.747103915587068,
+      "action_std": 0.279920269797138,
+      "min_action": -1.0,
+      "max_action": 0.662851095199585,
+      "lower_saturation_fraction": 0.31,
+      "upper_saturation_fraction": 0.0,
+      "total_growth_reward": 39.26282836457771,
+      "total_irrigation_penalty": 6.32240211032331,
+      "total_stress_penalty": 1.119680317374157,
+      "reference_growth_reward": 39.26282836457771,
+      "reference_irrigation_penalty": 1.264480422064662,
+      "reference_stress_penalty": 1.119680317374157,
+      "common_reference_return": 36.878667625138895,
+      "biomass_per_irrigation": 0.015525281245742,
+      "zero_irrigation_decisions": 24,
+      "zero_irrigation_fraction": 0.24,
+      "rollout_directory": "results/comparisons/stage_3_6_validation_20261130T035626Z_7vp38dya/validation_rollouts/model_102400_steps_2024-2025_deterministic_20261130T035628Z_wq5eput4",
+      "policy_id": "E1C_42",
+      "experiment_id": "E1C",
+      "training_seed": 42,
+      "checkpoint_timestep": 102400,
+      "evaluation_seed": 42,
+      "valid_episode": true,
+      "biomass_retention_percent": 99.99287079409217
+    },
+    {
+      "episode_id": 1,
+      "seed": 42,
+      "season": "2024-2025",
+      "start_timestep": null,
+      "end_timestep": null,
+      "episode_days": 100,
+      "termination_reason": "maturity",
+      "total_reward": 31.035922229239375,
+      "total_irrigation_mm": 243.83909303694963,
+      "total_precipitation_mm": 0.0,
+      "final_biomass_t_ha": 3.9257080118337,
+      "total_drainage_mm": 0.039758764233007,
+      "water_stress_days": 88,
+      "mean_soil_water_fraction": 0.638293169667999,
+      "mean_action": -0.75616090696305,
+      "action_std": 0.243468309936703,
+      "min_action": -1.0,
+      "max_action": 0.443833529949188,
+      "lower_saturation_fraction": 0.25,
+      "upper_saturation_fraction": 0.0,
+      "total_growth_reward": 39.257080118336994,
+      "total_irrigation_penalty": 6.095977325923741,
+      "total_stress_penalty": 2.12518056317388,
+      "reference_growth_reward": 39.257080118336994,
+      "reference_irrigation_penalty": 1.219195465184748,
+      "reference_stress_penalty": 2.125180563173881,
+      "common_reference_return": 35.91270408997837,
+      "biomass_per_irrigation": 0.016099584209161,
+      "zero_irrigation_decisions": 17,
+      "zero_irrigation_fraction": 0.17,
+      "rollout_directory": "results/comparisons/stage_3_6_validation_20261130T035626Z_7vp38dya/validation_rollouts/model_102400_steps_2024-2025_deterministic_20261130T035628Z_vcrbwv0a",
+      "policy_id": "E1C_123",
+      "experiment_id": "E1C",
+      "training_seed": 123,
+      "checkpoint_timestep": 102400,
+      "evaluation_seed": 42,
+      "valid_episode": true,
+      "biomass_retention_percent": 99.97823140952457
+    },
+    {
+      "episode_id": 1,
+      "seed": 42,
+      "season": "2024-2025",
+      "start_timestep": null,
+      "end_timestep": null,
+      "episode_days": 100,
+      "termination_reason": "maturity",
+      "total_reward": 31.821056756901854,
+      "total_irrigation_mm": 250.1570549234748,
+      "total_precipitation_mm": 0.0,
+      "final_biomass_t_ha": 3.926013223090791,
+      "total_drainage_mm": 3.39903688101462,
+      "water_stress_days": 76,
+      "mean_soil_water_fraction": 0.681978840584,
+      "mean_action": -0.749842945076525,
+      "action_std": 0.35771880170088,
+      "min_action": -1.0,
+      "max_action": 0.947623550891876,
+      "lower_saturation_fraction": 0.44,
+      "upper_saturation_fraction": 0.0,
+      "total_growth_reward": 39.26013223090791,
+      "total_irrigation_penalty": 6.25392637308687,
+      "total_stress_penalty": 1.185149100919186,
+      "reference_growth_reward": 39.260132230907914,
+      "reference_irrigation_penalty": 1.250785274617374,
+      "reference_stress_penalty": 1.185149100919186,
+      "common_reference_return": 36.82419785537135,
+      "biomass_per_irrigation": 0.015694193490932,
+      "zero_irrigation_decisions": 38,
+      "zero_irrigation_fraction": 0.38,
+      "rollout_directory": "results/comparisons/stage_3_6_validation_20261130T035626Z_7vp38dya/validation_rollouts/model_102400_steps_2024-2025_deterministic_20261130T035628Z_v3l5fmgj",
+      "policy_id": "E1C_456",
+      "experiment_id": "E1C",
+      "training_seed": 456,
+      "checkpoint_timestep": 102400,
+      "evaluation_seed": 42,
+      "valid_episode": true,
+      "biomass_retention_percent": 99.98600439763227
+    }
+  ],
+  "mean_irrigation_difference_vs_threshold_mm": -11.035922542214394,
+  "every_seed_saves_water_vs_threshold": true,
+  "mean_stress_difference_vs_threshold_days": 49.0,
+  "mean_drainage_difference_vs_threshold_mm": 0.5880331931674094,
+  "rationale": "Every seed met the biomass requirement. The configuration ranked first under the frozen rules."
+}

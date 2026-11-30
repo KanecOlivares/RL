@@ -1,0 +1,119 @@
+{
+  "Control_42": {
+    "status": "complete",
+    "directory": "model_102400_steps_2024-2025_deterministic_20261130T035627Z_u380gwee",
+    "sha256": {
+      "episode_metrics.csv": "31771111439a4f970f8ace1e1ce90e5e794141cb1070ff50bbd0d7ad1207e992",
+      "daily_trajectories.csv": "d1599cb564394046c0147857c8e3ac50d4eb71caa9f95dfd32f45fd02838bff1",
+      "manifest.json": "d0eb65fc3ba36948f082749e7281b7dac6aea34a9e06dc7778e4bb39a1d3233d"
+    }
+  },
+  "Control_123": {
+    "status": "complete",
+    "directory": "model_102400_steps_2024-2025_deterministic_20261130T035627Z_rkul49pc",
+    "sha256": {
+      "episode_metrics.csv": "e9c3051ae52aee099372cb571a272af5168b98a1d0488ea737f4ab5621c0ca3f",
+      "daily_trajectories.csv": "8354a97091f1d55077612b0ae7ec8cd581401754443bff641d4b4dfc7ab9fb2f",
+      "manifest.json": "0d24e5d1758fd649cacad0c23d548445c03d711989e2c5de56700e7317aa12b5"
+    }
+  },
+  "Control_456": {
+    "status": "complete",
+    "directory": "model_102400_steps_2024-2025_deterministic_20261130T035627Z__j_376s8",
+    "sha256": {
+      "episode_metrics.csv": "8c6046eef39d7f640ffdf37cdebd342c1af0f1cf0805e5d445fd758b25c40cc6",
+      "daily_trajectories.csv": "8f149cfd4a7922a03045b4248ccf7096345cb60be2c6a43187c8cd5ff825ce6a",
+      "manifest.json": "178b903efc131a338d1c7e168e6224dda3163cea21bd856586cbc10ba52eba47"
+    }
+  },
+  "E1B_42": {
+    "status": "complete",
+    "directory": "model_102400_steps_2024-2025_deterministic_20261130T035627Z_k5loxjji",
+    "sha256": {
+      "episode_metrics.csv": "d4cec368548b3ca2c210335b772f43f9700dbbcf5170ac6bc910f51476a8ddff",
+      "daily_trajectories.csv": "2d929e3473a499b4da3dffe6482eef58b6dcf88d39f6a9800c51718311b2d3d0",
+      "manifest.json": "1276fe8efb0101bb00e4b76afc0427341c28a1bc9134b20df5436fed88be2f6c"
+    }
+  },
+  "E1B_123": {
+    "status": "complete",
+    "directory": "model_102400_steps_2024-2025_deterministic_20261130T035627Z_iotono_5",
+    "sha256": {
+      "episode_metrics.csv": "7d7fdfe96a70047250e65ebef2963d7422ae6c0e8db840fe6cf5ab60843450e5",
+      "daily_trajectories.csv": "3df378e02ada27b86ac6adf22f02c4d62f3daf16c84290a5adb171bc4a7b025c",
+      "manifest.json": "44f8a7f0129a215a3cf591c55e6541b4d0cc94be0dd2956df16fe25ab887d84f"
+    }
+  },
+  "E1B_456": {
+    "status": "complete",
+    "directory": "model_102400_steps_2024-2025_deterministic_20261130T035628Z_ajz6w_v8",
+    "sha256": {
+      "episode_metrics.csv": "7da48395093a06a30e6fa3baffe3d9b36e2918b96a367cfc9f04ecfe12f3b296",
+      "daily_trajectories.csv": "4dc6fba94d060191c64f6e4792f2932b7fb6d186499889e8013e322df076b4b4",
+      "manifest.json": "41290ddfec508840330581f97bdf5020a454a1e0b9f4d1c7a67f887f397f29fd"
+    }
+  },
+  "E1C_42": {
+    "status": "complete",
+    "directory": "model_102400_steps_2024-2025_deterministic_20261130T035628Z_wq5eput4",
+    "sha256": {
+      "episode_metrics.csv": "2d5174cd1e5d1cb0d59382379722aa62529b64f6a5055e72fbfd2868eeeed422",
+      "daily_trajectories.csv": "6854e657db309572239fb371106c14fbad1db46c1df406c7a9f5d2013d59ce16",
+      "manifest.json": "40d867892a74048ef89546b6cb36258c5aaee78f87f1ad5d9d23b480d16a6c17"
+    }
+  },
+  "E1C_123": {
+    "status": "complete",
+    "directory": "model_102400_steps_2024-2025_deterministic_20261130T035628Z_vcrbwv0a",
+    "sha256": {
+      "episode_metrics.csv": "ce8bef8f3f6a02fd0e7412a315dfaa3a4e96bf44ecfcf3280e4c518c2dea8c34",
+      "daily_trajectories.csv": "b574b0cca9aeb5383ff3a7330927d0f1636e91a816a0f7c5e2e26434481b781e",
+      "manifest.json": "b5a9e120156037302f3e6f40debe3c15242c25b5650cb23f4203b0384d4bfa0a"
+    }
+  },
+  "E1C_456": {
+    "status": "complete",
+    "directory": "model_102400_steps_2024-2025_deterministic_20261130T035628Z_v3l5fmgj",
+    "sha256": {
+      "episode_metrics.csv": "131f977b6ac73d01d51c3c47830f88d567757391bcf96a524a148b3ec2e2a961",
+      "daily_trajectories.csv": "a0e8dda7646a3a189e8d7a35c0ebc94d6211df89e1d55e3b4a7910ed677287ef",
+      "manifest.json": "cb210872f932e2c5e6f6323178f1acd488bfa5d56f531de74de4965cb2e388b9"
+    }
+  },
+  "no_irrigation": {
+    "status": "complete",
+    "directory": "no_irrigation_2024-2025_deterministic_20261130T035628Z_cq17u97t",
+    "sha256": {
+      "episode_metrics.csv": "d20d9e1551792d3ed4bc94982476f8b5f0912beaf0ced2b560e6bebccf747677",
+      "daily_trajectories.csv": "cd6bd45ee0e6497f45c8acad71ccf2941576968f347de56cd6c299236ae36de7",
+      "manifest.json": "b7d116ea8dfdab3072da6eb0528498fe128fbd6ead9b3619b2ee6b7c448b37b0"
+    }
+  },
+  "excessive": {
+    "status": "complete",
+    "directory": "excessive_2024-2025_deterministic_20261130T035628Z_0pfkst3x",
+    "sha256": {
+      "episode_metrics.csv": "01ba727e69e5cab33e604f3855b42dd8816d30c00b88267993836268a7c35762",
+      "daily_trajectories.csv": "044336ee304c74f6ae0be96c5c83ba3d6213111889771b32c40c4f76192b1e48",
+      "manifest.json": "31cb49d4c86b9e6b380ef22c7cfbad75e827cdf138b8e459315c0e2a1845171a"
+    }
+  },
+  "fixed_schedule": {
+    "status": "complete",
+    "directory": "fixed_schedule_2024-2025_deterministic_20261130T035628Z_nl1llfr3",
+    "sha256": {
+      "episode_metrics.csv": "4ac40f9a20288454e17a8d1bdbc7843c18b449dceebe3800b001e0f6eab708f3",
+      "daily_trajectories.csv": "3900023109383c1bcb9465a92644854e04cc73f378cb9df427fd67d1872da7e1",
+      "manifest.json": "dc6221603a7d83164c9635d123e308cb6f4d91b86d8c3343a621c8805da8db85"
+    }
+  },
+  "moisture_threshold": {
+    "status": "complete",
+    "directory": "moisture_threshold_2024-2025_deterministic_20261130T035628Z_9mzp25ag",
+    "sha256": {
+      "episode_metrics.csv": "45ddb768390ef3057ae9b0a7c4d815cf2f3f4df3a69434054152f15591a07f5e",
+      "daily_trajectories.csv": "80ce56d35d453100d6b7f5a2cb0518c144d1e4cf41a295cb0c3c116eb8a0ddb8",
+      "manifest.json": "7e664a4a694a9ec072ffdc5976ccfca0e2826730b58ade8bf9997e4eaeb36b9e"
+    }
+  }
+}

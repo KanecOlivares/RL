@@ -88,7 +88,8 @@ def checkpoint_audit(run, manifest, config, ppo, *, unique_policies=False, initi
     return checks, updates
 
 
-def trajectory_checks(daily, episodes, manifest, *, keys=('episode_id',), training=True):
+def trajectory_checks(daily, episodes, manifest, *, keys=('episode_id',), training=True,
+                      split='train', seasons=None):
     validate_columns(daily, DAILY_FIELDS, 'daily trajectories')
     validate_columns(episodes, EPISODE_FIELDS, 'episode summaries')
     checks = {}
@@ -102,8 +103,10 @@ def trajectory_checks(daily, episodes, manifest, *, keys=('episode_id',), traini
     checks['requested_irrigation_action_mapping'] = close(daily.requested_irrigation_mm, (action + 1) * maximum / 2)
     if training:
         checks['raw_action_clipping'] = close(daily.raw_action.clip(-1, 1), action)
-    checks['training_seasons_only'] = bool(daily.season.isin(manifest['training_seasons']).all() and
-                                          daily.split.eq('train').all())
+    if seasons is None:
+        seasons = manifest['training_seasons']
+    split_label = 'training' if split == 'train' else split
+    checks[f'{split_label}_seasons_only'] = bool(daily.season.isin(seasons).all() and daily.split.eq(split).all())
     checks['reward_recombination'] = close(
         daily.total_reward, daily.growth_reward - daily.irrigation_penalty - daily.stress_penalty)
     reward = manifest['environment']['reward']

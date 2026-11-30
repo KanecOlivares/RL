@@ -36,3 +36,7 @@ Simulation paramters
   ## Running tests 
   source .venv/bin/activate
   python -m pytest -v
+
+
+
+We initially wanted to investigate whether reinforcement learning could reduce irrigation without sacrificing plant growth. Through experimentation, we discovered that reducing water consumption and preserving simulated biomass did not necessarily mean maintaining the same level of plant health. This revealed the importance of reward design, evaluation metrics, and simulation assumptions when developing reinforcement learning systems.

@@ -1,0 +1,28 @@
+version: stage-3.6-v1
+validation_season: 2024-2025
+evaluation_seed: 42
+mode: deterministic
+training_timesteps: 102400
+training_seeds: [42, 123, 456]
+configurations:
+  Control: {irrigation_weight: 0.1, gamma: 0.99, ent_coef: 0.0}
+  E1B: {irrigation_weight: 0.3, gamma: 0.99, ent_coef: 0.0}
+  E1C: {irrigation_weight: 0.5, gamma: 0.99, ent_coef: 0.0}
+diagnostics: [no_irrigation, excessive, fixed_schedule, moisture_threshold]
+biomass_reference: moisture_threshold
+minimum_biomass_retention_percent: 95.0
+eligibility: all_training_seeds_valid_and_at_or_above_minimum
+primary_ranking: lowest_unweighted_mean_irrigation_mm
+irrigation_tie_absolute_tolerance_mm: 1.0e-9
+tie_breakers:
+  - highest_minimum_seed_biomass_retention
+  - highest_mean_common_reference_return
+  - lowest_sample_irrigation_sd
+  - original_control_if_tied
+unresolved_exact_tie: report_joint_rank_without_selection
+common_reference_reward:
+  growth_weight: 1.0
+  irrigation_weight: 0.1
+  stress_weight: 0.2
+  biomass_scale_t_ha: 0.1
+  stress_threshold: 0.3

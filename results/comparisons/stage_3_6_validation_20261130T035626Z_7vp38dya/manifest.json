@@ -1,0 +1,16 @@
+{
+  "study_id": "stage_3_6_validation_20261130T035626Z_7vp38dya",
+  "validation_season": "2024-2025",
+  "frozen_inputs": "results/comparisons/stage_3_6_validation_20261130T035626Z_7vp38dya/frozen_inputs.json",
+  "selection_protocol": "results/comparisons/stage_3_6_validation_20261130T035626Z_7vp38dya/selection_protocol.yaml",
+  "selection_protocol_sha256": "74a005b71e83417a01c0f139a62cfbdcfd428dafc059cf85b4971e1897033b1f",
+  "development_comparison": "results/comparisons/stage_3_5_20261130T031014Z_417ttv9h",
+  "selected_configuration_manifest": "results/comparisons/stage_3_6_validation_20261130T035626Z_7vp38dya/selected_configuration.json",
+  "task_runtime": {
+    "rollout_wall_seconds": 2.00735195800371,
+    "runtime_before_analysis_seconds": 3.6808980829955544,
+    "evaluated_at_utc": "2026-11-30T03:56:28.710819+00:00"
+  },
+  "analysis_wall_seconds": 3.29988241699175,
+  "plots": true
+}

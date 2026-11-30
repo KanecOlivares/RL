@@ -40,7 +40,7 @@ def discover_checkpoints(run):
     return dict(sorted(numbered.items()))
 
 
-def assert_current_environment(manifest, env):
+def assert_current_environment(manifest, env, *, split=None):
     settings = manifest['environment']
     weather_path = ROOT / settings['weather']
     actual = {
@@ -51,7 +51,8 @@ def assert_current_environment(manifest, env):
         'weather_sha256': sha256(weather_path.read_bytes()).hexdigest(),
     }
     if weather_path != ROOT / 'data/processed/weather.csv' or any(
-        settings[key] != value for key, value in actual.items()
+        (split if key == 'split' and split is not None else settings[key]) != value
+        for key, value in actual.items()
     ):
         raise ValueError('Current evaluation environment differs from the training manifest')
     for name, digest in manifest.get('control_file_sha256', {}).items():

@@ -1,0 +1,99 @@
+{
+  "validation_season": "2024-2025",
+  "n_valid_ppo": 9,
+  "n_valid_diagnostics": 4,
+  "selection": "selected",
+  "selected_configuration": "E1C",
+  "checks_passed": true,
+  "eligible_configurations": [
+    "E1C",
+    "E1B",
+    "Control"
+  ],
+  "ranking": [
+    {
+      "experiment_id": "E1C",
+      "expected_seeds": 3,
+      "valid_seeds": 3,
+      "qualifying_seeds": 3,
+      "eligible": true,
+      "eligibility_reason": "eligible",
+      "mean_biomass_retention_percent": 99.98570220041633,
+      "minimum_biomass_retention_percent": 99.97823140952457,
+      "mean_irrigation_mm": 248.9640774577856,
+      "irrigation_sample_sd_mm": 4.644854101195016,
+      "mean_common_reference_return": 36.53852319016287,
+      "rank": 1
+    },
+    {
+      "experiment_id": "E1B",
+      "expected_seeds": 3,
+      "valid_seeds": 3,
+      "qualifying_seeds": 3,
+      "eligible": true,
+      "eligibility_reason": "eligible",
+      "mean_biomass_retention_percent": 99.98868052660829,
+      "minimum_biomass_retention_percent": 99.97127780321387,
+      "mean_irrigation_mm": 252.26645155499378,
+      "irrigation_sample_sd_mm": 5.933442610324704,
+      "mean_common_reference_return": 36.93683372385575,
+      "rank": 2
+    },
+    {
+      "experiment_id": "Control",
+      "expected_seeds": 3,
+      "valid_seeds": 3,
+      "qualifying_seeds": 3,
+      "eligible": true,
+      "eligibility_reason": "eligible",
+      "mean_biomass_retention_percent": 99.99992492410375,
+      "minimum_biomass_retention_percent": 99.9995372553076,
+      "mean_irrigation_mm": 259.9930503529807,
+      "irrigation_sample_sd_mm": 6.123949907528566,
+      "mean_common_reference_return": 37.76510584783619,
+      "rank": 3
+    }
+  ],
+  "weather": [
+    {
+      "season": "2021-2022",
+      "first_date": "2021-11-01",
+      "last_date": "2022-02-08",
+      "days": 100,
+      "precipitation_mm": 6.9,
+      "rainy_days": 3,
+      "reference_et_mm": 322.9,
+      "mean_temperature_c": 15.910499978065491
+    },
+    {
+      "season": "2022-2023",
+      "first_date": "2022-11-01",
+      "last_date": "2023-02-08",
+      "days": 100,
+      "precipitation_mm": 7.699999999999999,
+      "rainy_days": 8,
+      "reference_et_mm": 280.50000000000006,
+      "mean_temperature_c": 13.657499939203262
+    },
+    {
+      "season": "2023-2024",
+      "first_date": "2023-11-01",
+      "last_date": "2024-02-08",
+      "days": 100,
+      "precipitation_mm": 64.8,
+      "rainy_days": 14,
+      "reference_et_mm": 260.8,
+      "mean_temperature_c": 14.963000059127808
+    },
+    {
+      "season": "2024-2025",
+      "first_date": "2024-11-01",
+      "last_date": "2025-02-08",
+      "days": 100,
+      "precipitation_mm": 0.0,
+      "rainy_days": 0,
+      "reference_et_mm": 312.79999999999995,
+      "mean_temperature_c": 14.68500000834465
+    }
+  ]
+}

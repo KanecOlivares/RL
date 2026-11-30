@@ -1,0 +1,877 @@
+{
+  "protocol_sha256": "74a005b71e83417a01c0f139a62cfbdcfd428dafc059cf85b4971e1897033b1f",
+  "frozen_at_utc": "2026-11-30T03:56:26.683299+00:00",
+  "study_id": "stage_3_6_validation_20261130T035626Z_7vp38dya",
+  "source_suite": "results/suites/stage_3_followup_20261130T025956Z_yc0lxtx3/suite.json",
+  "development_comparison": "results/comparisons/stage_3_5_20261130T031014Z_417ttv9h",
+  "archived_rollout_manifests_checked": 888,
+  "source_registry": "docs/reports/research-analysis/06-experiment-registry.md",
+  "candidates": [
+    {
+      "policy_id": "Control_42",
+      "experiment_id": "Control",
+      "training_seed": 42,
+      "run": "results/experiments/ppo_baseline_v1_20261130T015047Z_h0gjflqa",
+      "checkpoint": "results/experiments/ppo_baseline_v1_20261130T015047Z_h0gjflqa/checkpoints/model_102400_steps.zip",
+      "checkpoint_sha256": "b64d0d3df60b0ccf62fa8ff19b6a58218c36819207a1b961176da386f39d0389",
+      "policy_sha256": "e385f2d3a00453319645204ed8858961f7e7e7608a641cdbd0d70cdce083ce45",
+      "effective_training_configuration": {
+        "experiment": {
+          "name": "ppo_baseline_v1",
+          "seed": 42,
+          "device": "cpu"
+        },
+        "environment": {
+          "split": "train",
+          "n_envs": 1
+        },
+        "agent": {
+          "learning_rate": 0.0003,
+          "n_steps": 1024,
+          "batch_size": 64,
+          "n_epochs": 10,
+          "gamma": 0.99,
+          "gae_lambda": 0.95,
+          "clip_range": 0.2,
+          "clip_range_vf": null,
+          "normalize_advantage": true,
+          "ent_coef": 0.0,
+          "vf_coef": 0.5,
+          "max_grad_norm": 0.5,
+          "use_sde": false,
+          "sde_sample_freq": -1,
+          "rollout_buffer_class": null,
+          "rollout_buffer_kwargs": null,
+          "target_kl": null,
+          "stats_window_size": 100,
+          "policy_kwargs": {
+            "net_arch": {
+              "pi": [
+                64,
+                64
+              ],
+              "vf": [
+                64,
+                64
+              ]
+            },
+            "activation_fn": "Tanh"
+          },
+          "verbose": 0,
+          "algorithm": "PPO",
+          "policy": "MlpPolicy"
+        },
+        "training": {
+          "total_timesteps": 102400,
+          "checkpoint_freq": 10240
+        },
+        "logging": {
+          "tensorboard": true,
+          "episode_metrics": true,
+          "daily_trajectories": true,
+          "evaluation_trajectories": true
+        }
+      },
+      "reward_provenance": "verified_run_manifest",
+      "archived_evaluation": "results/experiments/ppo_baseline_v1_20261130T015047Z_h0gjflqa/rollouts/checkpoints_20261130T015311Z_yw2_kkkq"
+    },
+    {
+      "policy_id": "Control_123",
+      "experiment_id": "Control",
+      "training_seed": 123,
+      "run": "results/experiments/ppo_baseline_v1_stage3_seed_123_20261130T030208Z_k92_a7ni",
+      "checkpoint": "results/experiments/ppo_baseline_v1_stage3_seed_123_20261130T030208Z_k92_a7ni/checkpoints/model_102400_steps.zip",
+      "checkpoint_sha256": "345280d8b7eee070d882c10bd63ed1431c1f4318945147e20b7231f00a91085c",
+      "policy_sha256": "47ea66dc6902112563a496ccf2058d0f61cfdc63aa2394aa9e22384ac9c99e3f",
+      "effective_training_configuration": {
+        "experiment": {
+          "name": "ppo_baseline_v1_stage3_seed_123",
+          "seed": 123,
+          "device": "cpu"
+        },
+        "environment": {
+          "split": "train",
+          "n_envs": 1
+        },
+        "agent": {
+          "learning_rate": 0.0003,
+          "n_steps": 1024,
+          "batch_size": 64,
+          "n_epochs": 10,
+          "gamma": 0.99,
+          "gae_lambda": 0.95,
+          "clip_range": 0.2,
+          "clip_range_vf": null,
+          "normalize_advantage": true,
+          "ent_coef": 0.0,
+          "vf_coef": 0.5,
+          "max_grad_norm": 0.5,
+          "use_sde": false,
+          "sde_sample_freq": -1,
+          "rollout_buffer_class": null,
+          "rollout_buffer_kwargs": null,
+          "target_kl": null,
+          "stats_window_size": 100,
+          "policy_kwargs": {
+            "net_arch": {
+              "pi": [
+                64,
+                64
+              ],
+              "vf": [
+                64,
+                64
+              ]
+            },
+            "activation_fn": "Tanh"
+          },
+          "verbose": 0,
+          "algorithm": "PPO",
+          "policy": "MlpPolicy"
+        },
+        "training": {
+          "total_timesteps": 102400,
+          "checkpoint_freq": 10240
+        },
+        "logging": {
+          "tensorboard": true,
+          "episode_metrics": true,
+          "daily_trajectories": true,
+          "evaluation_trajectories": true
+        }
+      },
+      "reward_provenance": "checkpoint",
+      "archived_evaluation": "results/experiments/ppo_baseline_v1_stage3_seed_123_20261130T030208Z_k92_a7ni/rollouts/checkpoints_20261130T030424Z_15kxtml_"
+    },
+    {
+      "policy_id": "Control_456",
+      "experiment_id": "Control",
+      "training_seed": 456,
+      "run": "results/experiments/ppo_baseline_v1_stage3_seed_456_20261130T030431Z_zyx7n0yf",
+      "checkpoint": "results/experiments/ppo_baseline_v1_stage3_seed_456_20261130T030431Z_zyx7n0yf/checkpoints/model_102400_steps.zip",
+      "checkpoint_sha256": "cb9771d07a4a79a82ebc272ee950ab951be99dd1fbfbd6f032364c45ff3c5795",
+      "policy_sha256": "8c691925457c9e4417740d9c74d2f220852f27595933c1abf6d255ced7334d3a",
+      "effective_training_configuration": {
+        "experiment": {
+          "name": "ppo_baseline_v1_stage3_seed_456",
+          "seed": 456,
+          "device": "cpu"
+        },
+        "environment": {
+          "split": "train",
+          "n_envs": 1
+        },
+        "agent": {
+          "learning_rate": 0.0003,
+          "n_steps": 1024,
+          "batch_size": 64,
+          "n_epochs": 10,
+          "gamma": 0.99,
+          "gae_lambda": 0.95,
+          "clip_range": 0.2,
+          "clip_range_vf": null,
+          "normalize_advantage": true,
+          "ent_coef": 0.0,
+          "vf_coef": 0.5,
+          "max_grad_norm": 0.5,
+          "use_sde": false,
+          "sde_sample_freq": -1,
+          "rollout_buffer_class": null,
+          "rollout_buffer_kwargs": null,
+          "target_kl": null,
+          "stats_window_size": 100,
+          "policy_kwargs": {
+            "net_arch": {
+              "pi": [
+                64,
+                64
+              ],
+              "vf": [
+                64,
+                64
+              ]
+            },
+            "activation_fn": "Tanh"
+          },
+          "verbose": 0,
+          "algorithm": "PPO",
+          "policy": "MlpPolicy"
+        },
+        "training": {
+          "total_timesteps": 102400,
+          "checkpoint_freq": 10240
+        },
+        "logging": {
+          "tensorboard": true,
+          "episode_metrics": true,
+          "daily_trajectories": true,
+          "evaluation_trajectories": true
+        }
+      },
+      "reward_provenance": "checkpoint",
+      "archived_evaluation": "results/experiments/ppo_baseline_v1_stage3_seed_456_20261130T030431Z_zyx7n0yf/rollouts/checkpoints_20261130T030701Z_7wic4t11"
+    },
+    {
+      "policy_id": "E1B_42",
+      "experiment_id": "E1B",
+      "training_seed": 42,
+      "run": "results/experiments/ppo_irrigation_weight_030_20261130T023830Z_8_qswqvq",
+      "checkpoint": "results/experiments/ppo_irrigation_weight_030_20261130T023830Z_8_qswqvq/checkpoints/model_102400_steps.zip",
+      "checkpoint_sha256": "ae5484021b7f6be4f419746b2366fc98719805b0d5a1a37225c7f75b2b7430f7",
+      "policy_sha256": "bda561941fc5cd27df160ef532f64c44b84d5b4c975fa1e95255d39a9c3879f5",
+      "effective_training_configuration": {
+        "experiment": {
+          "name": "ppo_irrigation_weight_030",
+          "seed": 42,
+          "device": "cpu"
+        },
+        "environment": {
+          "split": "train",
+          "n_envs": 1
+        },
+        "agent": {
+          "learning_rate": 0.0003,
+          "n_steps": 1024,
+          "batch_size": 64,
+          "n_epochs": 10,
+          "gamma": 0.99,
+          "gae_lambda": 0.95,
+          "clip_range": 0.2,
+          "clip_range_vf": null,
+          "normalize_advantage": true,
+          "ent_coef": 0.0,
+          "vf_coef": 0.5,
+          "max_grad_norm": 0.5,
+          "use_sde": false,
+          "sde_sample_freq": -1,
+          "rollout_buffer_class": null,
+          "rollout_buffer_kwargs": null,
+          "target_kl": null,
+          "stats_window_size": 100,
+          "policy_kwargs": {
+            "net_arch": {
+              "pi": [
+                64,
+                64
+              ],
+              "vf": [
+                64,
+                64
+              ]
+            },
+            "activation_fn": "Tanh"
+          },
+          "verbose": 0,
+          "algorithm": "PPO",
+          "policy": "MlpPolicy"
+        },
+        "training": {
+          "total_timesteps": 102400,
+          "checkpoint_freq": 10240
+        },
+        "logging": {
+          "tensorboard": true,
+          "episode_metrics": true,
+          "daily_trajectories": true,
+          "evaluation_trajectories": true
+        },
+        "reward": {
+          "irrigation_weight": 0.3
+        }
+      },
+      "reward_provenance": "checkpoint",
+      "archived_evaluation": "results/experiments/ppo_irrigation_weight_030_20261130T023830Z_8_qswqvq/rollouts/checkpoints_20261130T024036Z_5rylksdl"
+    },
+    {
+      "policy_id": "E1B_123",
+      "experiment_id": "E1B",
+      "training_seed": 123,
+      "run": "results/experiments/ppo_irrigation_weight_030_stage3_seed_123_20261130T030430Z_44f_p844",
+      "checkpoint": "results/experiments/ppo_irrigation_weight_030_stage3_seed_123_20261130T030430Z_44f_p844/checkpoints/model_102400_steps.zip",
+      "checkpoint_sha256": "7cdaab4230cf86420117de595651f37c4a2245ebf136c6ad4de812d8abbe7a24",
+      "policy_sha256": "2c972ef1d49a01216894e311df57500f50d99a346ac8ac34a094bb076c8a0cb3",
+      "effective_training_configuration": {
+        "experiment": {
+          "name": "ppo_irrigation_weight_030_stage3_seed_123",
+          "seed": 123,
+          "device": "cpu"
+        },
+        "environment": {
+          "split": "train",
+          "n_envs": 1
+        },
+        "agent": {
+          "learning_rate": 0.0003,
+          "n_steps": 1024,
+          "batch_size": 64,
+          "n_epochs": 10,
+          "gamma": 0.99,
+          "gae_lambda": 0.95,
+          "clip_range": 0.2,
+          "clip_range_vf": null,
+          "normalize_advantage": true,
+          "ent_coef": 0.0,
+          "vf_coef": 0.5,
+          "max_grad_norm": 0.5,
+          "use_sde": false,
+          "sde_sample_freq": -1,
+          "rollout_buffer_class": null,
+          "rollout_buffer_kwargs": null,
+          "target_kl": null,
+          "stats_window_size": 100,
+          "policy_kwargs": {
+            "net_arch": {
+              "pi": [
+                64,
+                64
+              ],
+              "vf": [
+                64,
+                64
+              ]
+            },
+            "activation_fn": "Tanh"
+          },
+          "verbose": 0,
+          "algorithm": "PPO",
+          "policy": "MlpPolicy"
+        },
+        "training": {
+          "total_timesteps": 102400,
+          "checkpoint_freq": 10240
+        },
+        "logging": {
+          "tensorboard": true,
+          "episode_metrics": true,
+          "daily_trajectories": true,
+          "evaluation_trajectories": true
+        },
+        "reward": {
+          "irrigation_weight": 0.3
+        }
+      },
+      "reward_provenance": "checkpoint",
+      "archived_evaluation": "results/experiments/ppo_irrigation_weight_030_stage3_seed_123_20261130T030430Z_44f_p844/rollouts/checkpoints_20261130T030702Z__55cerbm"
+    },
+    {
+      "policy_id": "E1B_456",
+      "experiment_id": "E1B",
+      "training_seed": 456,
+      "run": "results/experiments/ppo_irrigation_weight_030_stage3_seed_456_20261130T030710Z_lqpsqetu",
+      "checkpoint": "results/experiments/ppo_irrigation_weight_030_stage3_seed_456_20261130T030710Z_lqpsqetu/checkpoints/model_102400_steps.zip",
+      "checkpoint_sha256": "016bdeb5ee26ffc451bdf98b66851fd2cd94fdfdc0de28c87086913869977bb9",
+      "policy_sha256": "00abd202b67ac5df65b60c2b49b59ce7e1531bf54c8a8016b90b74dabedfada0",
+      "effective_training_configuration": {
+        "experiment": {
+          "name": "ppo_irrigation_weight_030_stage3_seed_456",
+          "seed": 456,
+          "device": "cpu"
+        },
+        "environment": {
+          "split": "train",
+          "n_envs": 1
+        },
+        "agent": {
+          "learning_rate": 0.0003,
+          "n_steps": 1024,
+          "batch_size": 64,
+          "n_epochs": 10,
+          "gamma": 0.99,
+          "gae_lambda": 0.95,
+          "clip_range": 0.2,
+          "clip_range_vf": null,
+          "normalize_advantage": true,
+          "ent_coef": 0.0,
+          "vf_coef": 0.5,
+          "max_grad_norm": 0.5,
+          "use_sde": false,
+          "sde_sample_freq": -1,
+          "rollout_buffer_class": null,
+          "rollout_buffer_kwargs": null,
+          "target_kl": null,
+          "stats_window_size": 100,
+          "policy_kwargs": {
+            "net_arch": {
+              "pi": [
+                64,
+                64
+              ],
+              "vf": [
+                64,
+                64
+              ]
+            },
+            "activation_fn": "Tanh"
+          },
+          "verbose": 0,
+          "algorithm": "PPO",
+          "policy": "MlpPolicy"
+        },
+        "training": {
+          "total_timesteps": 102400,
+          "checkpoint_freq": 10240
+        },
+        "logging": {
+          "tensorboard": true,
+          "episode_metrics": true,
+          "daily_trajectories": true,
+          "evaluation_trajectories": true
+        },
+        "reward": {
+          "irrigation_weight": 0.3
+        }
+      },
+      "reward_provenance": "checkpoint",
+      "archived_evaluation": "results/experiments/ppo_irrigation_weight_030_stage3_seed_456_20261130T030710Z_lqpsqetu/rollouts/checkpoints_20261130T030932Z_x74ff2b_"
+    },
+    {
+      "policy_id": "E1C_42",
+      "experiment_id": "E1C",
+      "training_seed": 42,
+      "run": "results/experiments/ppo_irrigation_weight_050_20261130T023830Z_ai9ez9h1",
+      "checkpoint": "results/experiments/ppo_irrigation_weight_050_20261130T023830Z_ai9ez9h1/checkpoints/model_102400_steps.zip",
+      "checkpoint_sha256": "1072c9738a397682453955a4fba139d35b3d916667599e16c3fecbdb832fcdd6",
+      "policy_sha256": "1631474291d4c085ddb3f1edd555e962f9489c2b79525d45515e1eedadf42289",
+      "effective_training_configuration": {
+        "experiment": {
+          "name": "ppo_irrigation_weight_050",
+          "seed": 42,
+          "device": "cpu"
+        },
+        "environment": {
+          "split": "train",
+          "n_envs": 1
+        },
+        "agent": {
+          "learning_rate": 0.0003,
+          "n_steps": 1024,
+          "batch_size": 64,
+          "n_epochs": 10,
+          "gamma": 0.99,
+          "gae_lambda": 0.95,
+          "clip_range": 0.2,
+          "clip_range_vf": null,
+          "normalize_advantage": true,
+          "ent_coef": 0.0,
+          "vf_coef": 0.5,
+          "max_grad_norm": 0.5,
+          "use_sde": false,
+          "sde_sample_freq": -1,
+          "rollout_buffer_class": null,
+          "rollout_buffer_kwargs": null,
+          "target_kl": null,
+          "stats_window_size": 100,
+          "policy_kwargs": {
+            "net_arch": {
+              "pi": [
+                64,
+                64
+              ],
+              "vf": [
+                64,
+                64
+              ]
+            },
+            "activation_fn": "Tanh"
+          },
+          "verbose": 0,
+          "algorithm": "PPO",
+          "policy": "MlpPolicy"
+        },
+        "training": {
+          "total_timesteps": 102400,
+          "checkpoint_freq": 10240
+        },
+        "logging": {
+          "tensorboard": true,
+          "episode_metrics": true,
+          "daily_trajectories": true,
+          "evaluation_trajectories": true
+        },
+        "reward": {
+          "irrigation_weight": 0.5
+        }
+      },
+      "reward_provenance": "checkpoint",
+      "archived_evaluation": "results/experiments/ppo_irrigation_weight_050_20261130T023830Z_ai9ez9h1/rollouts/checkpoints_20261130T024037Z_8frnmxcw"
+    },
+    {
+      "policy_id": "E1C_123",
+      "experiment_id": "E1C",
+      "training_seed": 123,
+      "run": "results/experiments/ppo_irrigation_weight_050_stage3_seed_123_20261130T030431Z__75lqdcd",
+      "checkpoint": "results/experiments/ppo_irrigation_weight_050_stage3_seed_123_20261130T030431Z__75lqdcd/checkpoints/model_102400_steps.zip",
+      "checkpoint_sha256": "466c98202f2c01b6fcdff2216694845aef1ffb5ad677f204d1dbc35912d38ca0",
+      "policy_sha256": "6b3484c83974a4d49be662b9d664e4865f471b761dc9a5c5fa09363ababc3ecb",
+      "effective_training_configuration": {
+        "experiment": {
+          "name": "ppo_irrigation_weight_050_stage3_seed_123",
+          "seed": 123,
+          "device": "cpu"
+        },
+        "environment": {
+          "split": "train",
+          "n_envs": 1
+        },
+        "agent": {
+          "learning_rate": 0.0003,
+          "n_steps": 1024,
+          "batch_size": 64,
+          "n_epochs": 10,
+          "gamma": 0.99,
+          "gae_lambda": 0.95,
+          "clip_range": 0.2,
+          "clip_range_vf": null,
+          "normalize_advantage": true,
+          "ent_coef": 0.0,
+          "vf_coef": 0.5,
+          "max_grad_norm": 0.5,
+          "use_sde": false,
+          "sde_sample_freq": -1,
+          "rollout_buffer_class": null,
+          "rollout_buffer_kwargs": null,
+          "target_kl": null,
+          "stats_window_size": 100,
+          "policy_kwargs": {
+            "net_arch": {
+              "pi": [
+                64,
+                64
+              ],
+              "vf": [
+                64,
+                64
+              ]
+            },
+            "activation_fn": "Tanh"
+          },
+          "verbose": 0,
+          "algorithm": "PPO",
+          "policy": "MlpPolicy"
+        },
+        "training": {
+          "total_timesteps": 102400,
+          "checkpoint_freq": 10240
+        },
+        "logging": {
+          "tensorboard": true,
+          "episode_metrics": true,
+          "daily_trajectories": true,
+          "evaluation_trajectories": true
+        },
+        "reward": {
+          "irrigation_weight": 0.5
+        }
+      },
+      "reward_provenance": "checkpoint",
+      "archived_evaluation": "results/experiments/ppo_irrigation_weight_050_stage3_seed_123_20261130T030431Z__75lqdcd/rollouts/checkpoints_20261130T030704Z_mwbeyi3n"
+    },
+    {
+      "policy_id": "E1C_456",
+      "experiment_id": "E1C",
+      "training_seed": 456,
+      "run": "results/experiments/ppo_irrigation_weight_050_stage3_seed_456_20261130T030712Z_gkkfywtd",
+      "checkpoint": "results/experiments/ppo_irrigation_weight_050_stage3_seed_456_20261130T030712Z_gkkfywtd/checkpoints/model_102400_steps.zip",
+      "checkpoint_sha256": "3f196511c11a92bf36c772a7a36b59f5394b1d6b401f5612322b089a71f9acdf",
+      "policy_sha256": "6013eb8f9d62dcdef1aa24eab1499754770ee68f6d3c1f29b6d2c5b86e53db28",
+      "effective_training_configuration": {
+        "experiment": {
+          "name": "ppo_irrigation_weight_050_stage3_seed_456",
+          "seed": 456,
+          "device": "cpu"
+        },
+        "environment": {
+          "split": "train",
+          "n_envs": 1
+        },
+        "agent": {
+          "learning_rate": 0.0003,
+          "n_steps": 1024,
+          "batch_size": 64,
+          "n_epochs": 10,
+          "gamma": 0.99,
+          "gae_lambda": 0.95,
+          "clip_range": 0.2,
+          "clip_range_vf": null,
+          "normalize_advantage": true,
+          "ent_coef": 0.0,
+          "vf_coef": 0.5,
+          "max_grad_norm": 0.5,
+          "use_sde": false,
+          "sde_sample_freq": -1,
+          "rollout_buffer_class": null,
+          "rollout_buffer_kwargs": null,
+          "target_kl": null,
+          "stats_window_size": 100,
+          "policy_kwargs": {
+            "net_arch": {
+              "pi": [
+                64,
+                64
+              ],
+              "vf": [
+                64,
+                64
+              ]
+            },
+            "activation_fn": "Tanh"
+          },
+          "verbose": 0,
+          "algorithm": "PPO",
+          "policy": "MlpPolicy"
+        },
+        "training": {
+          "total_timesteps": 102400,
+          "checkpoint_freq": 10240
+        },
+        "logging": {
+          "tensorboard": true,
+          "episode_metrics": true,
+          "daily_trajectories": true,
+          "evaluation_trajectories": true
+        },
+        "reward": {
+          "irrigation_weight": 0.5
+        }
+      },
+      "reward_provenance": "checkpoint",
+      "archived_evaluation": "results/experiments/ppo_irrigation_weight_050_stage3_seed_456_20261130T030712Z_gkkfywtd/rollouts/checkpoints_20261130T030936Z_r8ztwbp7"
+    }
+  ],
+  "environment": {
+    "split": "train",
+    "n_envs": 1,
+    "max_irrigation_mm": 20.0,
+    "max_episode_days": 120,
+    "reward": {
+      "growth_weight": 1.0,
+      "irrigation_weight": 0.1,
+      "stress_weight": 0.2,
+      "biomass_scale_t_ha": 0.1,
+      "stress_threshold": 0.3
+    },
+    "crop_parameters": {
+      "CropType": 1,
+      "Determinant": 0,
+      "PlantMethod": 0,
+      "CalendarType": 1,
+      "SwitchGDD": 0,
+      "EmergenceCD": 20,
+      "MaxRootingCD": 60,
+      "SenescenceCD": 90,
+      "MaturityCD": 100,
+      "HIstartCD": 20,
+      "YldFormCD": 80,
+      "FloweringCD": -999,
+      "Tbase": 4,
+      "Tupp": 28,
+      "Zmin": 0.1,
+      "Zmax": 0.4,
+      "SeedSize": 7,
+      "PlantPop": 120000,
+      "CCx": 0.44,
+      "CGC_CD": 0.185,
+      "CDC_CD": 0.05,
+      "Kcb": 0.65,
+      "WP": 16,
+      "HI0": 1.0,
+      "p_up1": 0.25,
+      "p_up2": 0.5,
+      "p_up3": 0.85,
+      "p_up4": 0.9,
+      "p_lo1": 0.6,
+      "p_lo2": 1.0,
+      "p_lo3": 1.0,
+      "p_lo4": 1.0,
+      "fshape_w1": 3,
+      "fshape_w2": 3,
+      "fshape_w3": 3,
+      "fshape_w4": 1
+    },
+    "soil": "ClayLoam",
+    "initial_water_content": "field capacity",
+    "weather": "data/processed/weather.csv",
+    "weather_sha256": "14651fcd3c5b37023d7fb3873f4ce109504b32d4cdf0ef036c6a86c661c4b8e8"
+  },
+  "native_environments": {
+    "Control": {
+      "split": "train",
+      "n_envs": 1,
+      "max_irrigation_mm": 20.0,
+      "max_episode_days": 120,
+      "reward": {
+        "growth_weight": 1.0,
+        "irrigation_weight": 0.1,
+        "stress_weight": 0.2,
+        "biomass_scale_t_ha": 0.1,
+        "stress_threshold": 0.3
+      },
+      "crop_parameters": {
+        "CropType": 1,
+        "Determinant": 0,
+        "PlantMethod": 0,
+        "CalendarType": 1,
+        "SwitchGDD": 0,
+        "EmergenceCD": 20,
+        "MaxRootingCD": 60,
+        "SenescenceCD": 90,
+        "MaturityCD": 100,
+        "HIstartCD": 20,
+        "YldFormCD": 80,
+        "FloweringCD": -999,
+        "Tbase": 4,
+        "Tupp": 28,
+        "Zmin": 0.1,
+        "Zmax": 0.4,
+        "SeedSize": 7,
+        "PlantPop": 120000,
+        "CCx": 0.44,
+        "CGC_CD": 0.185,
+        "CDC_CD": 0.05,
+        "Kcb": 0.65,
+        "WP": 16,
+        "HI0": 1.0,
+        "p_up1": 0.25,
+        "p_up2": 0.5,
+        "p_up3": 0.85,
+        "p_up4": 0.9,
+        "p_lo1": 0.6,
+        "p_lo2": 1.0,
+        "p_lo3": 1.0,
+        "p_lo4": 1.0,
+        "fshape_w1": 3,
+        "fshape_w2": 3,
+        "fshape_w3": 3,
+        "fshape_w4": 1
+      },
+      "soil": "ClayLoam",
+      "initial_water_content": "field capacity",
+      "weather": "data/processed/weather.csv",
+      "weather_sha256": "14651fcd3c5b37023d7fb3873f4ce109504b32d4cdf0ef036c6a86c661c4b8e8"
+    },
+    "E1B": {
+      "split": "train",
+      "n_envs": 1,
+      "max_irrigation_mm": 20.0,
+      "max_episode_days": 120,
+      "reward": {
+        "growth_weight": 1.0,
+        "irrigation_weight": 0.3,
+        "stress_weight": 0.2,
+        "biomass_scale_t_ha": 0.1,
+        "stress_threshold": 0.3
+      },
+      "crop_parameters": {
+        "CropType": 1,
+        "Determinant": 0,
+        "PlantMethod": 0,
+        "CalendarType": 1,
+        "SwitchGDD": 0,
+        "EmergenceCD": 20,
+        "MaxRootingCD": 60,
+        "SenescenceCD": 90,
+        "MaturityCD": 100,
+        "HIstartCD": 20,
+        "YldFormCD": 80,
+        "FloweringCD": -999,
+        "Tbase": 4,
+        "Tupp": 28,
+        "Zmin": 0.1,
+        "Zmax": 0.4,
+        "SeedSize": 7,
+        "PlantPop": 120000,
+        "CCx": 0.44,
+        "CGC_CD": 0.185,
+        "CDC_CD": 0.05,
+        "Kcb": 0.65,
+        "WP": 16,
+        "HI0": 1.0,
+        "p_up1": 0.25,
+        "p_up2": 0.5,
+        "p_up3": 0.85,
+        "p_up4": 0.9,
+        "p_lo1": 0.6,
+        "p_lo2": 1.0,
+        "p_lo3": 1.0,
+        "p_lo4": 1.0,
+        "fshape_w1": 3,
+        "fshape_w2": 3,
+        "fshape_w3": 3,
+        "fshape_w4": 1
+      },
+      "soil": "ClayLoam",
+      "initial_water_content": "field capacity",
+      "weather": "data/processed/weather.csv",
+      "weather_sha256": "14651fcd3c5b37023d7fb3873f4ce109504b32d4cdf0ef036c6a86c661c4b8e8"
+    },
+    "E1C": {
+      "split": "train",
+      "n_envs": 1,
+      "max_irrigation_mm": 20.0,
+      "max_episode_days": 120,
+      "reward": {
+        "growth_weight": 1.0,
+        "irrigation_weight": 0.5,
+        "stress_weight": 0.2,
+        "biomass_scale_t_ha": 0.1,
+        "stress_threshold": 0.3
+      },
+      "crop_parameters": {
+        "CropType": 1,
+        "Determinant": 0,
+        "PlantMethod": 0,
+        "CalendarType": 1,
+        "SwitchGDD": 0,
+        "EmergenceCD": 20,
+        "MaxRootingCD": 60,
+        "SenescenceCD": 90,
+        "MaturityCD": 100,
+        "HIstartCD": 20,
+        "YldFormCD": 80,
+        "FloweringCD": -999,
+        "Tbase": 4,
+        "Tupp": 28,
+        "Zmin": 0.1,
+        "Zmax": 0.4,
+        "SeedSize": 7,
+        "PlantPop": 120000,
+        "CCx": 0.44,
+        "CGC_CD": 0.185,
+        "CDC_CD": 0.05,
+        "Kcb": 0.65,
+        "WP": 16,
+        "HI0": 1.0,
+        "p_up1": 0.25,
+        "p_up2": 0.5,
+        "p_up3": 0.85,
+        "p_up4": 0.9,
+        "p_lo1": 0.6,
+        "p_lo2": 1.0,
+        "p_lo3": 1.0,
+        "p_lo4": 1.0,
+        "fshape_w1": 3,
+        "fshape_w2": 3,
+        "fshape_w3": 3,
+        "fshape_w4": 1
+      },
+      "soil": "ClayLoam",
+      "initial_water_content": "field capacity",
+      "weather": "data/processed/weather.csv",
+      "weather_sha256": "14651fcd3c5b37023d7fb3873f4ce109504b32d4cdf0ef036c6a86c661c4b8e8"
+    }
+  },
+  "control_file_sha256": {
+    "src/environment/__init__.py": "235d9dc27c4c4c66c526d12fb6eaf6a28aef948a6798c150a90a061ebfa988f0",
+    "src/environment/aquacrop_adapter.py": "9d45ba9e462d246bb5d9ecc4808b502b671912e81f1d60718aa63a7d34031405",
+    "src/environment/irrigation_env.py": "ad1f4552354689c376c70299b54e1fb0cef063550a1ec9091dbd7d961db63b1f",
+    "src/environment/weather.py": "8614163598b6735e51c78df7d2032a8c45bded30c03d3c18a7bbd71b6dee5c20",
+    "configs/environment.yaml": "0e8237ec67d17b080590390e3277d9c18e1321f87a128f1682d8e8a94cc1a8ee",
+    "configs/crop.yaml": "4bf1b5143fac38711ebf976c178947f61dfc037d967ca3f44086fd07f3a51569",
+    "configs/crop-resolved.json": "0ac68498ad36d65686a6e083c22b1b4fcfe61da49318512662fde7cfb253639a",
+    "data/processed/weather.csv": "14651fcd3c5b37023d7fb3873f4ce109504b32d4cdf0ef036c6a86c661c4b8e8",
+    "scripts/validate_environment.py": "0adf239ca807d780bea5e0f0071500138a75074015147f2d7be43584e4924499",
+    "docs/reports/research-analysis/06-experiment-registry.md": "b80d8d5d131311c2338f867c3b4dc1808f72fcd2a66c8ca7ee4846d225a8af38",
+    "configs/experiments/stage_3_6_validation.yaml": "74a005b71e83417a01c0f139a62cfbdcfd428dafc059cf85b4971e1897033b1f"
+  },
+  "git_commit": "12ed5bdcea0ac32d9668e3cebbe185965d1cd0ab"
+}

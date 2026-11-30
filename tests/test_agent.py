@@ -140,7 +140,10 @@ def test_resume_and_evaluation(short_run, tmp_path):
         expected, _ = checkpoint_model.predict(obs, deterministic=True)
     finally:
         env.close()
-    rollout = evaluate(checkpoint, SEASON, output=tmp_path)
+    rollout = evaluate(checkpoint, SEASON, output=tmp_path, verify_parameters=True)
+    evaluation_manifest = json.loads((rollout / 'manifest.json').read_text())
+    assert evaluation_manifest['policy_sha256_before'] == evaluation_manifest['policy_sha256_after']
+    assert checkpoint.read_bytes() == before
     days = pd.read_csv(rollout / 'daily_trajectories.csv')
     assert days.executed_action.iloc[0] == pytest.approx(expected[0])
     assert days.season.eq(SEASON).all() and days.training_timestep.isna().all()

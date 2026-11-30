@@ -14,12 +14,13 @@ from stable_baselines3.common.utils import set_random_seed
 
 from src.agents.metrics import csv_writer, daily_row, summarize_episode, DAILY_FIELDS, EPISODE_FIELDS
 from src.agents.ppo import new_directory
+from src.analysis.integrity import policy_fingerprint
 from src.environment import IrrigationEnv
 from src.environment.weather import SPLITS
 
 
 def evaluate(model_path, season, *, deterministic=True, seed=None, trajectories=None, output=None,
-             plot=True, experiment_id=None, environment=None):
+             plot=True, experiment_id=None, environment=None, verify_parameters=False):
     development_seasons = {
         f'{year}-{year + 1}': split for split in ('train', 'validation') for year in SPLITS[split]
     }
@@ -41,18 +42,11 @@ def evaluate(model_path, season, *, deterministic=True, seed=None, trajectories=
             seed = model.seed if model.seed is not None else 42
         if trajectories is None:
             trajectories = getattr(model, 'experiment_evaluation_trajectories', True)
-        set_random_seed(seed)
-        obs, _ = env.reset(seed=seed, options={'season': season})
-        days = []
-        for _ in range(env.max_episode_days):
-            action, _ = model.predict(obs, deterministic=deterministic)
-            next_obs, _, terminated, truncated, info = env.step(action)
-            days.append(daily_row(None, 1, obs, action, next_obs, info, terminated, truncated))
-            obs = next_obs
-            if terminated or truncated:
-                break
-        else:
-            raise RuntimeError('Evaluation ended without an episode boundary')
+        initial = policy_fingerprint(model.policy.state_dict()) if verify_parameters else None
+        days = collect_episode(env, season, seed, lambda obs, _: model.predict(obs, deterministic=deterministic)[0])
+        final = policy_fingerprint(model.policy.state_dict()) if verify_parameters else None
+        if initial != final:
+            raise RuntimeError('Checkpoint parameters changed during evaluation')
     finally:
         env.close()
 
@@ -60,13 +54,35 @@ def evaluate(model_path, season, *, deterministic=True, seed=None, trajectories=
     if output is None:
         parent = model_path.parent
         output = (parent.parent if parent.name == 'checkpoints' else parent) / 'rollouts'
-    rollout = new_directory(output, f'{model_path.stem}_{season}_{mode}')
+    metadata = dict(checkpoint=str(model_path), checkpoint_timestep=model.num_timesteps,
+                    model_id=model_path.stem, experiment_id=experiment_id, environment=environment,
+                    season=season, split=env.split, mode=mode, seed=seed)
+    if verify_parameters:
+        metadata.update(policy_sha256_before=initial, policy_sha256_after=final)
+    return save_rollout(days, metadata, output, trajectories=trajectories, plot=plot)
+
+
+def collect_episode(env, season, seed, predict):
+    set_random_seed(seed)
+    obs, _ = env.reset(seed=seed, options={'season': season})
+    days = []
+    for day in range(env.max_episode_days):
+        action = predict(obs, day)
+        next_obs, _, terminated, truncated, info = env.step(action)
+        days.append(daily_row(None, 1, obs, action, next_obs, info, terminated, truncated))
+        if terminated or truncated:
+            return days
+        obs = next_obs
+    raise RuntimeError('Evaluation ended without an episode boundary')
+
+
+def save_rollout(days, metadata, output, *, trajectories=True, plot=False):
+    model_id, season, mode, seed = (metadata[key] for key in ('model_id', 'season', 'mode', 'seed'))
+    rollout = new_directory(output, f'{model_id}_{season}_{mode}')
     with (rollout / 'episode_metrics.csv').open('w', newline='') as file:
         csv_writer(file, EPISODE_FIELDS).writerow(summarize_episode(days, seed))
     (rollout / 'manifest.json').write_text(json.dumps({
-        'checkpoint': str(model_path), 'checkpoint_timestep': model.num_timesteps,
-        'model_id': model_path.stem, 'experiment_id': experiment_id, 'environment': environment,
-        'season': season, 'split': env.split, 'mode': mode, 'seed': seed,
+        **metadata,
         'episode_days': len(days), 'termination_reason': days[-1]['termination_reason'],
         'daily_trajectories': trajectories,
     }, indent=2) + '\n')

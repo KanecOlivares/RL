@@ -1,0 +1,4 @@
+experiment_id,expected_seeds,valid_seeds,qualifying_seeds,eligible,eligibility_reason,mean_biomass_retention_percent,minimum_biomass_retention_percent,mean_irrigation_mm,irrigation_sample_sd_mm,mean_common_reference_return
+Control,3,3,3,True,eligible,99.99992492410375,99.9995372553076,259.9930503529807,6.123949907528566,37.76510584783619
+E1B,3,3,3,True,eligible,99.98868052660829,99.97127780321387,252.26645155499378,5.933442610324704,36.93683372385575
+E1C,3,3,3,True,eligible,99.98570220041633,99.97823140952457,248.9640774577856,4.644854101195016,36.53852319016287

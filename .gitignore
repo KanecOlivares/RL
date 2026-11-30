@@ -11,3 +11,6 @@ __pycache__/
 !/reports/2026-11-29-ppo-convergence.md
 !/reports/2026-11-29-ppo-reproducibility.md
 !/docs/reports/research-analysis/*.md
+!/docs/stage3/ppo-validation.md
+!/reports/2026-11-29-validation-and-model-selection.md
+/presentation_handoff/

@@ -101,6 +101,15 @@ regeneration commands, and stability criteria. See the
 [convergence report](reports/2026-11-29-ppo-convergence.md) and
 [reproducibility report](reports/2026-11-29-ppo-reproducibility.md) for results.
 
+### Stage 3.6: Validation and model selection
+
+The 2024–2025 validation study used nine archived 102,400-step PPO policies
+and four diagnostic rules. Irrigation weight 0.5 ranked first among the
+configurations that met the per-seed biomass floor. The
+[validation guide](docs/stage3/ppo-validation.md) describes regeneration, and
+the [validation report](reports/2026-11-29-validation-and-model-selection.md)
+documents the water savings, higher depletion-proxy stress, and frozen selection.
+
 ## Stage 4: Evaluation & Experimentation
 
 **Objective:** Determine whether the learned irrigation policy is beneficial relative to traditional strategies.
