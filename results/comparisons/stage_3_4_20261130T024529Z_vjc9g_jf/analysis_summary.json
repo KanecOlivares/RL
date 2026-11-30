@@ -1,0 +1,69 @@
+{
+  "training_seeds": [
+    42
+  ],
+  "cross_seed_variability": null,
+  "new_training_runs": 7,
+  "deterministic_episodes_new": 231,
+  "deterministic_episodes_reused": 33,
+  "stochastic_episodes": 60,
+  "biomass_screening_fraction": 0.99,
+  "final_configuration_means": [
+    {
+      "experiment_id": "Control",
+      "final_mean_total_reward": 36.23006105623637,
+      "final_mean_common_reference_return": 36.230061056236366,
+      "final_mean_total_irrigation_mm": 218.59511135766903,
+      "final_mean_final_biomass_t_ha": 3.742232990891121
+    },
+    {
+      "experiment_id": "E1A",
+      "final_mean_total_reward": 34.981273224605246,
+      "final_mean_common_reference_return": 36.05562612038416,
+      "final_mean_total_irrigation_mm": 214.87057915578285,
+      "final_mean_final_biomass_t_ha": 3.7422067352988506
+    },
+    {
+      "experiment_id": "E1B",
+      "final_mean_total_reward": 33.71981723098775,
+      "final_mean_common_reference_return": 35.82664776445747,
+      "final_mean_total_irrigation_mm": 210.68305334697166,
+      "final_mean_final_biomass_t_ha": 3.7421240072879307
+    },
+    {
+      "experiment_id": "E1C",
+      "final_mean_total_reward": 31.312673132315243,
+      "final_mean_common_reference_return": 35.44441854426757,
+      "final_mean_total_irrigation_mm": 206.58727059761682,
+      "final_mean_final_biomass_t_ha": 3.7418591874535085
+    },
+    {
+      "experiment_id": "E2A",
+      "final_mean_total_reward": 35.80538554397554,
+      "final_mean_common_reference_return": 35.80538554397554,
+      "final_mean_total_irrigation_mm": 221.39729015839598,
+      "final_mean_final_biomass_t_ha": 3.741984999688992
+    },
+    {
+      "experiment_id": "E2B",
+      "final_mean_total_reward": 36.09346819921794,
+      "final_mean_common_reference_return": 36.093468199217945,
+      "final_mean_total_irrigation_mm": 215.3199208031098,
+      "final_mean_final_biomass_t_ha": 3.7422133998016065
+    },
+    {
+      "experiment_id": "E3A",
+      "final_mean_total_reward": 36.15178054030365,
+      "final_mean_common_reference_return": 36.15178054030364,
+      "final_mean_total_irrigation_mm": 215.21387389550605,
+      "final_mean_final_biomass_t_ha": 3.7422245281317044
+    },
+    {
+      "experiment_id": "E3B",
+      "final_mean_total_reward": 36.13268492987274,
+      "final_mean_common_reference_return": 36.13268492987274,
+      "final_mean_total_irrigation_mm": 217.2955465813478,
+      "final_mean_final_biomass_t_ha": 3.7422190696488458
+    }
+  ]
+}

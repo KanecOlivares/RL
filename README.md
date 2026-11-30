@@ -72,9 +72,34 @@ python -m scripts.analyze_experiment --run "$RUN"
 
 Run the last command alone to regenerate figures and tables from an existing
 run and its recorded evaluation batch. See the
-[Stage 3 protocol](docs/stage-3-experiments.md) for commands, schemas, and
+[Stage 3 protocol](docs/stage3/stage-3-experiments.md) for commands, schemas, and
 metric definitions, and the [baseline research report](reports/2026-11-29-ppo-baseline-v1.md)
 for measured findings.
+
+### Stage 3.4: Controlled experiments
+
+Seven fresh seed-42 runs vary one coefficient at a time: irrigation penalty,
+discount factor, or entropy regularization. The comparison uses the archived
+PPO baseline and Stage 1 diagnostics, the same three training seasons, and
+the original reward to score every policy on a common scale.
+
+```sh
+SUITE=results/suites/stage_3_4_20261130T023829Z_kqzb9huc
+python -m scripts.compare_experiments --suite "$SUITE"
+```
+
+See the [protocol](docs/stage3/stage-3-4-controlled-experiments.md) for the full
+execution interface and the [research report](reports/2026-11-29-ppo-controlled-experiments.md)
+for results and follow-up hypotheses.
+
+### Stages 3.4b and 3.5: Convergence and reproducibility
+
+The follow-up extends the four seed-42 policies to 204,800 steps and compares
+each configuration across seeds 42, 123, and 456 at the original 102,400-step
+budget. The [follow-up guide](docs/stage3/ppo-followup.md) documents the suite,
+regeneration commands, and stability criteria. See the
+[convergence report](reports/2026-11-29-ppo-convergence.md) and
+[reproducibility report](reports/2026-11-29-ppo-reproducibility.md) for results.
 
 ## Stage 4: Evaluation & Experimentation
 

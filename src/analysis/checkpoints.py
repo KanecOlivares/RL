@@ -60,7 +60,7 @@ def assert_current_environment(manifest, env):
 
 
 def training_seasons(manifest, requested=None):
-    env = IrrigationEnv(split='train')
+    env = IrrigationEnv(split='train', reward_config=manifest['environment']['reward'])
     try:
         seasons = tuple(manifest['training_seasons'])
         if not seasons or len(set(seasons)) != len(seasons) or set(seasons) != set(env.seasons):
@@ -74,6 +74,10 @@ def training_seasons(manifest, requested=None):
 
 
 def load_evaluations(run, evaluation=None):
+    return load_evaluation_panel(run, evaluation)
+
+
+def load_evaluation_panel(run, evaluation=None, *, steps=None, seeds=None, mode='deterministic'):
     run = Path(run)
     if evaluation is None:
         candidates = sorted((run / 'rollouts').glob('checkpoints_*/manifest.json'))
@@ -85,15 +89,22 @@ def load_evaluations(run, evaluation=None):
     manifest = read_json(run / 'manifest.json')
     if batch['run_id'] != manifest['run_id']:
         raise ValueError('Evaluation batch belongs to a different experiment')
+    expected_steps = tuple(discover_checkpoints(run)) if steps is None else tuple(steps)
+    expected_seeds = (manifest['seed'],) if seeds is None else tuple(seeds)
+    if (batch.get('mode', 'deterministic') != mode or
+        tuple(batch.get('seeds', [batch['seed']])) != expected_seeds or
+        tuple(batch.get('checkpoints', expected_steps)) != expected_steps):
+        raise ValueError('Evaluation panel mode, seeds, or checkpoints differ from the requested protocol')
     episodes, daily = [], []
     for item in batch['rollouts']:
         rollout = evaluation / item['directory']
         metadata = read_json(rollout / 'manifest.json')
         step, season = item['checkpoint_timestep'], item['season']
+        seed = item.get('seed', batch['seed'])
         if (metadata['checkpoint_timestep'], metadata['season'], metadata['mode'],
             metadata['split'], metadata['experiment_id'], metadata['environment'],
-            metadata['seed']) != (step, season, 'deterministic', 'train', batch['run_id'],
-                                  manifest['environment'], batch['seed']):
+            metadata['seed']) != (step, season, mode, 'train', batch['run_id'],
+                                  manifest['environment'], seed):
             raise ValueError(f'Inconsistent evaluation metadata in {rollout}')
         identity = dict(run_id=batch['run_id'], checkpoint_timestep=step,
                         model_id=metadata['model_id'], evaluation_seed=metadata['seed'])
@@ -101,7 +112,7 @@ def load_evaluations(run, evaluation=None):
         days = pd.read_csv(rollout / 'daily_trajectories.csv')
         if (len(episode) != 1 or not episode.season.eq(season).all() or
             not days.season.eq(season).all() or not days.split.eq('train').all() or
-            episode.iloc[0].seed != batch['seed'] or
+            episode.iloc[0].seed != seed or
             episode.iloc[0].termination_reason != metadata['termination_reason'] or
             len(days) != metadata['episode_days']):
             raise ValueError(f'Inconsistent recorded rollout in {rollout}')
@@ -111,9 +122,9 @@ def load_evaluations(run, evaluation=None):
         raise ValueError('Evaluation batch has no episodes')
     episodes = pd.concat(episodes, ignore_index=True)
     daily = pd.concat(daily, ignore_index=True)
-    expected = {(step, season) for step in discover_checkpoints(run)
-                for season in manifest['training_seasons']}
-    actual = set(zip(episodes.checkpoint_timestep, episodes.season))
+    expected = {(step, season, seed) for step in expected_steps
+                for season in manifest['training_seasons'] for seed in expected_seeds}
+    actual = set(zip(episodes.checkpoint_timestep, episodes.season, episodes.evaluation_seed))
     if actual != expected or len(episodes) != len(expected):
-        raise ValueError('Evaluation must contain exactly one rollout per checkpoint and training season')
+        raise ValueError('Evaluation must contain exactly one rollout per checkpoint, training season, and seed')
     return evaluation, episodes, daily

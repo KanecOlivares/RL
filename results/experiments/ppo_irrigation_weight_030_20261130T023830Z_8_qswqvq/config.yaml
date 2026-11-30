@@ -1,0 +1,48 @@
+experiment:
+  name: ppo_irrigation_weight_030
+  seed: 42
+  device: cpu
+environment:
+  split: train
+  n_envs: 1
+agent:
+  learning_rate: 0.0003
+  n_steps: 1024
+  batch_size: 64
+  n_epochs: 10
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_range: 0.2
+  clip_range_vf: null
+  normalize_advantage: true
+  ent_coef: 0.0
+  vf_coef: 0.5
+  max_grad_norm: 0.5
+  use_sde: false
+  sde_sample_freq: -1
+  rollout_buffer_class: null
+  rollout_buffer_kwargs: null
+  target_kl: null
+  stats_window_size: 100
+  policy_kwargs:
+    net_arch:
+      pi:
+      - 64
+      - 64
+      vf:
+      - 64
+      - 64
+    activation_fn: Tanh
+  verbose: 0
+  algorithm: PPO
+  policy: MlpPolicy
+training:
+  total_timesteps: 102400
+  checkpoint_freq: 10240
+logging:
+  tensorboard: true
+  episode_metrics: true
+  daily_trajectories: true
+  evaluation_trajectories: true
+reward:
+  irrigation_weight: 0.3

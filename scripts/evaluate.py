@@ -26,11 +26,15 @@ def evaluate(model_path, season, *, deterministic=True, seed=None, trajectories=
     if season not in development_seasons:
         raise ValueError('Evaluation requires a development season from train or validation')
     model_path = Path(model_path).resolve()
-    env = IrrigationEnv(split=development_seasons[season])
+    model = PPO.load(model_path, device='cpu')
+    model_reward = getattr(model, 'experiment_reward_config', None)
+    reward = environment['reward'] if environment is not None else model_reward
+    if model_reward is not None and reward != model_reward:
+        raise ValueError('Evaluation reward differs from checkpoint training reward')
+    env = IrrigationEnv(split=development_seasons[season], reward_config=reward)
     try:
         if season not in env.seasons:
             raise ValueError(f'Season {season!r} is unavailable or incomplete')
-        model = PPO.load(model_path, device='cpu')
         if env.observation_space != model.observation_space or env.action_space != model.action_space:
             raise ValueError('Checkpoint spaces do not match IrrigationEnv')
         if seed is None:

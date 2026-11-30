@@ -1,0 +1,221 @@
+{
+  "run_id": "ppo_irrigation_weight_030_stage3_seed_123_20261130T030430Z_44f_p844",
+  "seed": 123,
+  "mode": "deterministic",
+  "seeds": [
+    123
+  ],
+  "checkpoints": [
+    0,
+    10240,
+    20480,
+    30720,
+    40960,
+    51200,
+    61440,
+    71680,
+    81920,
+    92160,
+    102400
+  ],
+  "rollouts": [
+    {
+      "checkpoint_timestep": 0,
+      "season": "2021-2022",
+      "seed": 123,
+      "directory": "model_000000_steps_2021-2022_deterministic_20261130T030702Z_mhlq8xdw"
+    },
+    {
+      "checkpoint_timestep": 0,
+      "season": "2022-2023",
+      "seed": 123,
+      "directory": "model_000000_steps_2022-2023_deterministic_20261130T030702Z_fcwb72uy"
+    },
+    {
+      "checkpoint_timestep": 0,
+      "season": "2023-2024",
+      "seed": 123,
+      "directory": "model_000000_steps_2023-2024_deterministic_20261130T030702Z_xvdcun6p"
+    },
+    {
+      "checkpoint_timestep": 10240,
+      "season": "2021-2022",
+      "seed": 123,
+      "directory": "model_010240_steps_2021-2022_deterministic_20261130T030703Z_pwhpug99"
+    },
+    {
+      "checkpoint_timestep": 10240,
+      "season": "2022-2023",
+      "seed": 123,
+      "directory": "model_010240_steps_2022-2023_deterministic_20261130T030703Z_wr7axvum"
+    },
+    {
+      "checkpoint_timestep": 10240,
+      "season": "2023-2024",
+      "seed": 123,
+      "directory": "model_010240_steps_2023-2024_deterministic_20261130T030703Z_fi4p4amd"
+    },
+    {
+      "checkpoint_timestep": 20480,
+      "season": "2021-2022",
+      "seed": 123,
+      "directory": "model_020480_steps_2021-2022_deterministic_20261130T030703Z_eis6tngx"
+    },
+    {
+      "checkpoint_timestep": 20480,
+      "season": "2022-2023",
+      "seed": 123,
+      "directory": "model_020480_steps_2022-2023_deterministic_20261130T030703Z_dp_18759"
+    },
+    {
+      "checkpoint_timestep": 20480,
+      "season": "2023-2024",
+      "seed": 123,
+      "directory": "model_020480_steps_2023-2024_deterministic_20261130T030703Z_ttepf6pr"
+    },
+    {
+      "checkpoint_timestep": 30720,
+      "season": "2021-2022",
+      "seed": 123,
+      "directory": "model_030720_steps_2021-2022_deterministic_20261130T030703Z_xzwh2g8y"
+    },
+    {
+      "checkpoint_timestep": 30720,
+      "season": "2022-2023",
+      "seed": 123,
+      "directory": "model_030720_steps_2022-2023_deterministic_20261130T030703Z_ytbovbu9"
+    },
+    {
+      "checkpoint_timestep": 30720,
+      "season": "2023-2024",
+      "seed": 123,
+      "directory": "model_030720_steps_2023-2024_deterministic_20261130T030704Z_6uo6_0va"
+    },
+    {
+      "checkpoint_timestep": 40960,
+      "season": "2021-2022",
+      "seed": 123,
+      "directory": "model_040960_steps_2021-2022_deterministic_20261130T030704Z_m8qhkt1z"
+    },
+    {
+      "checkpoint_timestep": 40960,
+      "season": "2022-2023",
+      "seed": 123,
+      "directory": "model_040960_steps_2022-2023_deterministic_20261130T030704Z_tqpl3tep"
+    },
+    {
+      "checkpoint_timestep": 40960,
+      "season": "2023-2024",
+      "seed": 123,
+      "directory": "model_040960_steps_2023-2024_deterministic_20261130T030704Z_ndkvdx2n"
+    },
+    {
+      "checkpoint_timestep": 51200,
+      "season": "2021-2022",
+      "seed": 123,
+      "directory": "model_051200_steps_2021-2022_deterministic_20261130T030704Z_af2ga67x"
+    },
+    {
+      "checkpoint_timestep": 51200,
+      "season": "2022-2023",
+      "seed": 123,
+      "directory": "model_051200_steps_2022-2023_deterministic_20261130T030704Z_s4ogoxmo"
+    },
+    {
+      "checkpoint_timestep": 51200,
+      "season": "2023-2024",
+      "seed": 123,
+      "directory": "model_051200_steps_2023-2024_deterministic_20261130T030704Z_xwsp6y0b"
+    },
+    {
+      "checkpoint_timestep": 61440,
+      "season": "2021-2022",
+      "seed": 123,
+      "directory": "model_061440_steps_2021-2022_deterministic_20261130T030705Z_bs936x1m"
+    },
+    {
+      "checkpoint_timestep": 61440,
+      "season": "2022-2023",
+      "seed": 123,
+      "directory": "model_061440_steps_2022-2023_deterministic_20261130T030705Z__kgb1a6b"
+    },
+    {
+      "checkpoint_timestep": 61440,
+      "season": "2023-2024",
+      "seed": 123,
+      "directory": "model_061440_steps_2023-2024_deterministic_20261130T030705Z_lfbq8zlw"
+    },
+    {
+      "checkpoint_timestep": 71680,
+      "season": "2021-2022",
+      "seed": 123,
+      "directory": "model_071680_steps_2021-2022_deterministic_20261130T030705Z_m3zc6s3u"
+    },
+    {
+      "checkpoint_timestep": 71680,
+      "season": "2022-2023",
+      "seed": 123,
+      "directory": "model_071680_steps_2022-2023_deterministic_20261130T030705Z_bini7dqa"
+    },
+    {
+      "checkpoint_timestep": 71680,
+      "season": "2023-2024",
+      "seed": 123,
+      "directory": "model_071680_steps_2023-2024_deterministic_20261130T030705Z__nsei331"
+    },
+    {
+      "checkpoint_timestep": 81920,
+      "season": "2021-2022",
+      "seed": 123,
+      "directory": "model_081920_steps_2021-2022_deterministic_20261130T030705Z_0j2s5tud"
+    },
+    {
+      "checkpoint_timestep": 81920,
+      "season": "2022-2023",
+      "seed": 123,
+      "directory": "model_081920_steps_2022-2023_deterministic_20261130T030706Z_he3jpwqg"
+    },
+    {
+      "checkpoint_timestep": 81920,
+      "season": "2023-2024",
+      "seed": 123,
+      "directory": "model_081920_steps_2023-2024_deterministic_20261130T030706Z_amz88xcz"
+    },
+    {
+      "checkpoint_timestep": 92160,
+      "season": "2021-2022",
+      "seed": 123,
+      "directory": "model_092160_steps_2021-2022_deterministic_20261130T030706Z_v1lzo60j"
+    },
+    {
+      "checkpoint_timestep": 92160,
+      "season": "2022-2023",
+      "seed": 123,
+      "directory": "model_092160_steps_2022-2023_deterministic_20261130T030706Z_66nbz1qf"
+    },
+    {
+      "checkpoint_timestep": 92160,
+      "season": "2023-2024",
+      "seed": 123,
+      "directory": "model_092160_steps_2023-2024_deterministic_20261130T030706Z_6je3w37z"
+    },
+    {
+      "checkpoint_timestep": 102400,
+      "season": "2021-2022",
+      "seed": 123,
+      "directory": "model_102400_steps_2021-2022_deterministic_20261130T030706Z_8733hkwr"
+    },
+    {
+      "checkpoint_timestep": 102400,
+      "season": "2022-2023",
+      "seed": 123,
+      "directory": "model_102400_steps_2022-2023_deterministic_20261130T030706Z_jtp_k16y"
+    },
+    {
+      "checkpoint_timestep": 102400,
+      "season": "2023-2024",
+      "seed": 123,
+      "directory": "model_102400_steps_2023-2024_deterministic_20261130T030707Z_1_aghkq5"
+    }
+  ]
+}

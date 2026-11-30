@@ -1,0 +1,202 @@
+{
+  "run_id": "ppo_irrigation_weight_050_stage3_continuation_20261130T030208Z_8jr5s5_y",
+  "seed": 42,
+  "mode": "deterministic",
+  "seeds": [
+    42
+  ],
+  "checkpoints": [
+    112640,
+    122880,
+    133120,
+    143360,
+    153600,
+    163840,
+    174080,
+    184320,
+    194560,
+    204800
+  ],
+  "rollouts": [
+    {
+      "checkpoint_timestep": 112640,
+      "season": "2021-2022",
+      "seed": 42,
+      "directory": "model_112640_steps_2021-2022_deterministic_20261130T030425Z_gsz_z6rx"
+    },
+    {
+      "checkpoint_timestep": 112640,
+      "season": "2022-2023",
+      "seed": 42,
+      "directory": "model_112640_steps_2022-2023_deterministic_20261130T030425Z_x63x8uzx"
+    },
+    {
+      "checkpoint_timestep": 112640,
+      "season": "2023-2024",
+      "seed": 42,
+      "directory": "model_112640_steps_2023-2024_deterministic_20261130T030425Z_r1uj5slj"
+    },
+    {
+      "checkpoint_timestep": 122880,
+      "season": "2021-2022",
+      "seed": 42,
+      "directory": "model_122880_steps_2021-2022_deterministic_20261130T030425Z_d_hicb75"
+    },
+    {
+      "checkpoint_timestep": 122880,
+      "season": "2022-2023",
+      "seed": 42,
+      "directory": "model_122880_steps_2022-2023_deterministic_20261130T030425Z_ezmg8ucp"
+    },
+    {
+      "checkpoint_timestep": 122880,
+      "season": "2023-2024",
+      "seed": 42,
+      "directory": "model_122880_steps_2023-2024_deterministic_20261130T030426Z_wc1rq4rp"
+    },
+    {
+      "checkpoint_timestep": 133120,
+      "season": "2021-2022",
+      "seed": 42,
+      "directory": "model_133120_steps_2021-2022_deterministic_20261130T030426Z_p9j2u5qb"
+    },
+    {
+      "checkpoint_timestep": 133120,
+      "season": "2022-2023",
+      "seed": 42,
+      "directory": "model_133120_steps_2022-2023_deterministic_20261130T030426Z_bei5gqto"
+    },
+    {
+      "checkpoint_timestep": 133120,
+      "season": "2023-2024",
+      "seed": 42,
+      "directory": "model_133120_steps_2023-2024_deterministic_20261130T030426Z_kt81e0ys"
+    },
+    {
+      "checkpoint_timestep": 143360,
+      "season": "2021-2022",
+      "seed": 42,
+      "directory": "model_143360_steps_2021-2022_deterministic_20261130T030426Z_1wds7rrc"
+    },
+    {
+      "checkpoint_timestep": 143360,
+      "season": "2022-2023",
+      "seed": 42,
+      "directory": "model_143360_steps_2022-2023_deterministic_20261130T030426Z_x6b32un3"
+    },
+    {
+      "checkpoint_timestep": 143360,
+      "season": "2023-2024",
+      "seed": 42,
+      "directory": "model_143360_steps_2023-2024_deterministic_20261130T030426Z_7n7l7xcq"
+    },
+    {
+      "checkpoint_timestep": 153600,
+      "season": "2021-2022",
+      "seed": 42,
+      "directory": "model_153600_steps_2021-2022_deterministic_20261130T030426Z_bz8eut_5"
+    },
+    {
+      "checkpoint_timestep": 153600,
+      "season": "2022-2023",
+      "seed": 42,
+      "directory": "model_153600_steps_2022-2023_deterministic_20261130T030427Z_wrjz04aj"
+    },
+    {
+      "checkpoint_timestep": 153600,
+      "season": "2023-2024",
+      "seed": 42,
+      "directory": "model_153600_steps_2023-2024_deterministic_20261130T030427Z_uxiv8si6"
+    },
+    {
+      "checkpoint_timestep": 163840,
+      "season": "2021-2022",
+      "seed": 42,
+      "directory": "model_163840_steps_2021-2022_deterministic_20261130T030427Z__ujv39zf"
+    },
+    {
+      "checkpoint_timestep": 163840,
+      "season": "2022-2023",
+      "seed": 42,
+      "directory": "model_163840_steps_2022-2023_deterministic_20261130T030427Z_0yb5ruob"
+    },
+    {
+      "checkpoint_timestep": 163840,
+      "season": "2023-2024",
+      "seed": 42,
+      "directory": "model_163840_steps_2023-2024_deterministic_20261130T030427Z_2oyy9apb"
+    },
+    {
+      "checkpoint_timestep": 174080,
+      "season": "2021-2022",
+      "seed": 42,
+      "directory": "model_174080_steps_2021-2022_deterministic_20261130T030427Z_rh2mnmnu"
+    },
+    {
+      "checkpoint_timestep": 174080,
+      "season": "2022-2023",
+      "seed": 42,
+      "directory": "model_174080_steps_2022-2023_deterministic_20261130T030427Z_al64_ows"
+    },
+    {
+      "checkpoint_timestep": 174080,
+      "season": "2023-2024",
+      "seed": 42,
+      "directory": "model_174080_steps_2023-2024_deterministic_20261130T030428Z_t0ky78e0"
+    },
+    {
+      "checkpoint_timestep": 184320,
+      "season": "2021-2022",
+      "seed": 42,
+      "directory": "model_184320_steps_2021-2022_deterministic_20261130T030428Z_1ybda4ad"
+    },
+    {
+      "checkpoint_timestep": 184320,
+      "season": "2022-2023",
+      "seed": 42,
+      "directory": "model_184320_steps_2022-2023_deterministic_20261130T030428Z_uko8qw6g"
+    },
+    {
+      "checkpoint_timestep": 184320,
+      "season": "2023-2024",
+      "seed": 42,
+      "directory": "model_184320_steps_2023-2024_deterministic_20261130T030428Z_vqmfujn2"
+    },
+    {
+      "checkpoint_timestep": 194560,
+      "season": "2021-2022",
+      "seed": 42,
+      "directory": "model_194560_steps_2021-2022_deterministic_20261130T030428Z_vonsxbha"
+    },
+    {
+      "checkpoint_timestep": 194560,
+      "season": "2022-2023",
+      "seed": 42,
+      "directory": "model_194560_steps_2022-2023_deterministic_20261130T030428Z_t2ysaz2z"
+    },
+    {
+      "checkpoint_timestep": 194560,
+      "season": "2023-2024",
+      "seed": 42,
+      "directory": "model_194560_steps_2023-2024_deterministic_20261130T030428Z_xil6tsf9"
+    },
+    {
+      "checkpoint_timestep": 204800,
+      "season": "2021-2022",
+      "seed": 42,
+      "directory": "model_204800_steps_2021-2022_deterministic_20261130T030429Z_hhtfj4jj"
+    },
+    {
+      "checkpoint_timestep": 204800,
+      "season": "2022-2023",
+      "seed": 42,
+      "directory": "model_204800_steps_2022-2023_deterministic_20261130T030429Z_domguv32"
+    },
+    {
+      "checkpoint_timestep": 204800,
+      "season": "2023-2024",
+      "seed": 42,
+      "directory": "model_204800_steps_2023-2024_deterministic_20261130T030429Z_yybs7gh_"
+    }
+  ]
+}

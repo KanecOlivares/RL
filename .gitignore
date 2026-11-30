@@ -6,3 +6,7 @@ __pycache__/
 .DS_Store
 *.md
 !/reports/2026-11-29-ppo-baseline-v1.md
+!/reports/2026-11-29-ppo-controlled-experiments.md
+!/docs/stage3/ppo-followup.md
+!/reports/2026-11-29-ppo-convergence.md
+!/reports/2026-11-29-ppo-reproducibility.md

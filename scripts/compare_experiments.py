@@ -39,7 +39,15 @@ def compare(runs, output):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--runs', nargs='+', required=True, type=Path)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument('--runs', nargs='+', type=Path)
+    source.add_argument('--suite', type=Path, help='Compare the archived Stage 3.4 suite')
     parser.add_argument('--output', type=Path, default=Path('results/comparisons'))
+    parser.add_argument('--biomass-retention', type=float, default=.99)
+    parser.add_argument('--skip-plots', action='store_true')
     args = parser.parse_args()
-    print(compare(args.runs, args.output))
+    if args.suite is not None:
+        from src.analysis.controlled_comparison import compare_suite
+        print(compare_suite(args.suite, args.output, threshold=args.biomass_retention, plots=not args.skip_plots))
+    else:
+        print(compare(args.runs, args.output))

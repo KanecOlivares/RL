@@ -1,0 +1,148 @@
+{
+  "experiment_name": "ppo_irrigation_weight_020",
+  "run_id": "ppo_irrigation_weight_020_20261130T023830Z_4i1qn5jg",
+  "seed": 42,
+  "requested_timesteps": 102400,
+  "actual_timesteps": 102400,
+  "starting_timestep": 0,
+  "ending_timestep": 102400,
+  "optimization_cycles": 100,
+  "cumulative_optimization_epochs": 1000,
+  "completed_episodes": 1024,
+  "incomplete_episode": null,
+  "completed_episodes_by_season": {
+    "2021-2022": 342,
+    "2023-2024": 346,
+    "2022-2023": 336
+  },
+  "sampled_episodes_by_season": {
+    "2021-2022": 342,
+    "2023-2024": 346,
+    "2022-2023": 336
+  },
+  "training_wall_seconds": 125.19343237500289,
+  "failures": [],
+  "resumed_from": null,
+  "starting_checkpoint": "checkpoints/model_000000_steps.zip",
+  "effective_ppo": {
+    "learning_rate": 0.0003,
+    "n_steps": 1024,
+    "batch_size": 64,
+    "n_epochs": 10,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "clip_range": 0.2,
+    "clip_range_vf": null,
+    "normalize_advantage": true,
+    "ent_coef": 0.0,
+    "vf_coef": 0.5,
+    "max_grad_norm": 0.5,
+    "use_sde": false,
+    "sde_sample_freq": -1,
+    "rollout_buffer_class": null,
+    "rollout_buffer_kwargs": null,
+    "target_kl": null,
+    "stats_window_size": 100,
+    "policy_kwargs": {
+      "net_arch": {
+        "pi": [
+          64,
+          64
+        ],
+        "vf": [
+          64,
+          64
+        ]
+      },
+      "activation_fn": "Tanh"
+    },
+    "verbose": 0,
+    "algorithm": "PPO",
+    "policy": "MlpPolicy"
+  },
+  "effective_device": "cpu",
+  "environment": {
+    "split": "train",
+    "n_envs": 1,
+    "max_irrigation_mm": 20.0,
+    "max_episode_days": 120,
+    "reward": {
+      "growth_weight": 1.0,
+      "irrigation_weight": 0.2,
+      "stress_weight": 0.2,
+      "biomass_scale_t_ha": 0.1,
+      "stress_threshold": 0.3
+    },
+    "crop_parameters": {
+      "CropType": 1,
+      "Determinant": 0,
+      "PlantMethod": 0,
+      "CalendarType": 1,
+      "SwitchGDD": 0,
+      "EmergenceCD": 20,
+      "MaxRootingCD": 60,
+      "SenescenceCD": 90,
+      "MaturityCD": 100,
+      "HIstartCD": 20,
+      "YldFormCD": 80,
+      "FloweringCD": -999,
+      "Tbase": 4,
+      "Tupp": 28,
+      "Zmin": 0.1,
+      "Zmax": 0.4,
+      "SeedSize": 7,
+      "PlantPop": 120000,
+      "CCx": 0.44,
+      "CGC_CD": 0.185,
+      "CDC_CD": 0.05,
+      "Kcb": 0.65,
+      "WP": 16,
+      "HI0": 1.0,
+      "p_up1": 0.25,
+      "p_up2": 0.5,
+      "p_up3": 0.85,
+      "p_up4": 0.9,
+      "p_lo1": 0.6,
+      "p_lo2": 1.0,
+      "p_lo3": 1.0,
+      "p_lo4": 1.0,
+      "fshape_w1": 3,
+      "fshape_w2": 3,
+      "fshape_w3": 3,
+      "fshape_w4": 1
+    },
+    "soil": "ClayLoam",
+    "initial_water_content": "field capacity",
+    "weather": "data/processed/weather.csv",
+    "weather_sha256": "14651fcd3c5b37023d7fb3873f4ce109504b32d4cdf0ef036c6a86c661c4b8e8"
+  },
+  "training_seasons": [
+    "2021-2022",
+    "2022-2023",
+    "2023-2024"
+  ],
+  "control_file_sha256": {
+    "src/environment/__init__.py": "235d9dc27c4c4c66c526d12fb6eaf6a28aef948a6798c150a90a061ebfa988f0",
+    "src/environment/aquacrop_adapter.py": "9d45ba9e462d246bb5d9ecc4808b502b671912e81f1d60718aa63a7d34031405",
+    "src/environment/irrigation_env.py": "ad1f4552354689c376c70299b54e1fb0cef063550a1ec9091dbd7d961db63b1f",
+    "src/environment/weather.py": "8614163598b6735e51c78df7d2032a8c45bded30c03d3c18a7bbd71b6dee5c20",
+    "configs/environment.yaml": "0e8237ec67d17b080590390e3277d9c18e1321f87a128f1682d8e8a94cc1a8ee",
+    "configs/crop.yaml": "4bf1b5143fac38711ebf976c178947f61dfc037d967ca3f44086fd07f3a51569",
+    "configs/crop-resolved.json": "0ac68498ad36d65686a6e083c22b1b4fcfe61da49318512662fde7cfb253639a"
+  },
+  "dependencies": {
+    "aquacrop": "3.1.2",
+    "gymnasium": "1.4.0",
+    "stable-baselines3": "2.9.2",
+    "torch": "2.15.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "matplotlib": "3.11.2",
+    "PyYAML": "6.0.4",
+    "tensorboard": "2.21.0"
+  },
+  "python": "3.12.2",
+  "git_commit": "bf47efa056b7ef9c7f8c750e1375b6e3d2bfb753",
+  "started_at_utc": "2026-11-30T02:38:30.746603+00:00",
+  "completed_at_utc": "2026-11-30T02:40:36.844214+00:00"
+}

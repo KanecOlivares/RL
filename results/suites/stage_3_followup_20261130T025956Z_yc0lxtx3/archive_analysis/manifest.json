@@ -1,0 +1,46 @@
+{
+  "reference_observations": "results/suites/stage_3_followup_20261130T025956Z_yc0lxtx3/archive_analysis/reference_observations.csv",
+  "source_runs": {
+    "Control": [
+      "results/experiments/ppo_baseline_v1_20261130T015047Z_h0gjflqa",
+      "results/experiments/ppo_baseline_v1_20261130T015047Z_h0gjflqa/rollouts/checkpoints_20261130T015311Z_yw2_kkkq"
+    ],
+    "E2B": [
+      "results/experiments/ppo_gamma_0999_20261130T024040Z_3exqnv66",
+      "results/experiments/ppo_gamma_0999_20261130T024040Z_3exqnv66/rollouts/checkpoints_20261130T024249Z_z7kau327"
+    ],
+    "E1B": [
+      "results/experiments/ppo_irrigation_weight_030_20261130T023830Z_8_qswqvq",
+      "results/experiments/ppo_irrigation_weight_030_20261130T023830Z_8_qswqvq/rollouts/checkpoints_20261130T024036Z_5rylksdl"
+    ],
+    "E1C": [
+      "results/experiments/ppo_irrigation_weight_050_20261130T023830Z_ai9ez9h1",
+      "results/experiments/ppo_irrigation_weight_050_20261130T023830Z_ai9ez9h1/rollouts/checkpoints_20261130T024037Z_8frnmxcw"
+    ]
+  },
+  "tolerances": {
+    "performance": 0.01,
+    "irrigation": 0.05,
+    "biomass": 0.01,
+    "policy": 0.5,
+    "trajectory": 0.5
+  },
+  "training_seasons": [
+    "2021-2022",
+    "2022-2023",
+    "2023-2024"
+  ],
+  "checkpoints": [
+    0,
+    10240,
+    20480,
+    30720,
+    40960,
+    51200,
+    61440,
+    71680,
+    81920,
+    92160,
+    102400
+  ]
+}

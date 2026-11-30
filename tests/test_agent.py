@@ -120,11 +120,17 @@ def test_updates_checkpoints_and_logging(short_run):
 
 def test_resume_and_evaluation(short_run, tmp_path):
     checkpoint = short_run / 'checkpoints/final_model.zip'
-    resumed = train(short_run / 'config.yaml', timesteps=8, resume=checkpoint, output=tmp_path)
+    before = checkpoint.read_bytes()
+    resumed = train(short_run / 'config.yaml', timesteps=8, resume=checkpoint, output=tmp_path,
+                    parent_experiment_id=short_run.name)
     manifest = json.loads((resumed / 'manifest.json').read_text())
     assert manifest['starting_timestep'] == 16 and manifest['ending_timestep'] == 24
     assert manifest['actual_timesteps'] == 8
     assert manifest['cumulative_optimization_epochs'] == 6
+    assert manifest['parent_experiment_id'] == short_run.name
+    assert manifest['resumed_from'] == str(checkpoint.resolve())
+    assert (resumed / manifest['starting_checkpoint']).is_file()
+    assert checkpoint.read_bytes() == before
     assert (resumed / 'checkpoints/model_000024_steps.zip').exists()
 
     env = IrrigationEnv()

@@ -1,0 +1,35 @@
+{
+  "comparison_id": "stage_3_4b_20261130T031012Z_51i60jpj",
+  "suite": "results/suites/stage_3_followup_20261130T025956Z_yc0lxtx3",
+  "sensitivity_archive": "results/comparisons/stage_3_4_20261130T024529Z_vjc9g_jf",
+  "frozen_panel": "results/suites/stage_3_followup_20261130T025956Z_yc0lxtx3/archive_analysis/reference_observations.csv",
+  "frozen_panel_sha256": "d81a8154f6a4d143a687e8f9f9b2a82a8ded73b2a53d80ab5e97aa66ec45b538",
+  "source_runs": {
+    "Control": {
+      "run": "results/experiments/ppo_baseline_v1_20261130T015047Z_h0gjflqa",
+      "evaluation": "results/experiments/ppo_baseline_v1_20261130T015047Z_h0gjflqa/rollouts/checkpoints_20261130T015311Z_yw2_kkkq"
+    },
+    "E2B": {
+      "run": "results/experiments/ppo_gamma_0999_20261130T024040Z_3exqnv66",
+      "evaluation": "results/experiments/ppo_gamma_0999_20261130T024040Z_3exqnv66/rollouts/checkpoints_20261130T024249Z_z7kau327"
+    },
+    "E1B": {
+      "run": "results/experiments/ppo_irrigation_weight_030_20261130T023830Z_8_qswqvq",
+      "evaluation": "results/experiments/ppo_irrigation_weight_030_20261130T023830Z_8_qswqvq/rollouts/checkpoints_20261130T024036Z_5rylksdl"
+    },
+    "E1C": {
+      "run": "results/experiments/ppo_irrigation_weight_050_20261130T023830Z_ai9ez9h1",
+      "evaluation": "results/experiments/ppo_irrigation_weight_050_20261130T023830Z_ai9ez9h1/rollouts/checkpoints_20261130T024037Z_8frnmxcw"
+    }
+  },
+  "source_archive_analysis": "results/suites/stage_3_followup_20261130T025956Z_yc0lxtx3/archive_analysis",
+  "reference_reward": {
+    "growth_weight": 1.0,
+    "irrigation_weight": 0.1,
+    "stress_weight": 0.2,
+    "biomass_scale_t_ha": 0.1,
+    "stress_threshold": 0.3
+  },
+  "plots": true,
+  "elapsed_analysis_seconds": 29.156934041995555
+}

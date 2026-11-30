@@ -1,0 +1,50 @@
+{
+  "suite": "results/suites/stage_3_4_20261130T023829Z_kqzb9huc",
+  "suite_id": "stage_3_4_20261130T023829Z_kqzb9huc",
+  "comparison_id": "stage_3_4_20261130T024529Z_vjc9g_jf",
+  "runs": {
+    "Control": {
+      "run": "results/experiments/ppo_baseline_v1_20261130T015047Z_h0gjflqa",
+      "evaluation": "results/experiments/ppo_baseline_v1_20261130T015047Z_h0gjflqa/rollouts/checkpoints_20261130T015311Z_yw2_kkkq"
+    },
+    "E1A": {
+      "run": "results/experiments/ppo_irrigation_weight_020_20261130T023830Z_4i1qn5jg",
+      "evaluation": "results/experiments/ppo_irrigation_weight_020_20261130T023830Z_4i1qn5jg/rollouts/checkpoints_20261130T024036Z_4453zkun"
+    },
+    "E1B": {
+      "run": "results/experiments/ppo_irrigation_weight_030_20261130T023830Z_8_qswqvq",
+      "evaluation": "results/experiments/ppo_irrigation_weight_030_20261130T023830Z_8_qswqvq/rollouts/checkpoints_20261130T024036Z_5rylksdl"
+    },
+    "E1C": {
+      "run": "results/experiments/ppo_irrigation_weight_050_20261130T023830Z_ai9ez9h1",
+      "evaluation": "results/experiments/ppo_irrigation_weight_050_20261130T023830Z_ai9ez9h1/rollouts/checkpoints_20261130T024037Z_8frnmxcw"
+    },
+    "E2A": {
+      "run": "results/experiments/ppo_gamma_095_20261130T024040Z_vrpkepnp",
+      "evaluation": "results/experiments/ppo_gamma_095_20261130T024040Z_vrpkepnp/rollouts/checkpoints_20261130T024250Z_x3j008xw"
+    },
+    "E2B": {
+      "run": "results/experiments/ppo_gamma_0999_20261130T024040Z_3exqnv66",
+      "evaluation": "results/experiments/ppo_gamma_0999_20261130T024040Z_3exqnv66/rollouts/checkpoints_20261130T024249Z_z7kau327"
+    },
+    "E3A": {
+      "run": "results/experiments/ppo_entropy_0001_20261130T024041Z_qphmzcm7",
+      "evaluation": "results/experiments/ppo_entropy_0001_20261130T024041Z_qphmzcm7/rollouts/checkpoints_20261130T024250Z_x3fsf255"
+    },
+    "E3B": {
+      "run": "results/experiments/ppo_entropy_001_20261130T024254Z_4ek3jo01",
+      "evaluation": "results/experiments/ppo_entropy_001_20261130T024254Z_4ek3jo01/rollouts/checkpoints_20261130T024445Z_smcnzeir"
+    }
+  },
+  "baseline_stochastic_evaluation": "results/suites/stage_3_4_20261130T023829Z_kqzb9huc/rollouts/stochastic_checkpoints_20261130T024254Z_uv9695q4",
+  "common_reference_reward": {
+    "growth_weight": 1.0,
+    "irrigation_weight": 0.1,
+    "stress_weight": 0.2,
+    "biomass_scale_t_ha": 0.1,
+    "stress_threshold": 0.3
+  },
+  "analysis_wall_seconds": 53.433600167001714,
+  "plots": true,
+  "biomass_screening_fraction": 0.99
+}

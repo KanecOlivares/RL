@@ -38,7 +38,7 @@ def behavior_inputs(daily, maximum, maturity_days):
     return data
 
 
-def behavior_tables(train, evaluation, maximum, bins=10):
+def behavior_tables(train, evaluation, maximum, bins=10, *, raw_bounds=None):
     if bins < 2:
         raise ValueError('At least two observation bins are required')
     tables = {name: [] for name in ('action_statistics', 'action_histograms',
@@ -48,8 +48,9 @@ def behavior_tables(train, evaluation, maximum, bins=10):
     obs_fields = [f'{name}_input' for name in OBSERVATIONS]
     fields = ACTION_DISTRIBUTIONS + ['lower_saturation', 'upper_saturation', 'clipped',
                                     'zero_irrigation', 'maximum_irrigation', 'zero_requested', 'maximum_requested']
-    raw = train.raw_action.dropna()
-    raw_bounds = (min(-1, raw.min()), max(1, raw.max()))
+    if raw_bounds is None:
+        raw = train.raw_action.dropna()
+        raw_bounds = (min(-1, raw.min()), max(1, raw.max()))
     hist_edges = {key: np.linspace(*limits, 41) for key, limits in zip(
         ACTION_DISTRIBUTIONS, [raw_bounds, (-1, 1), (0, maximum), (0, maximum)], strict=True)}
     bounds = {field: (min(train[field].min(), evaluation[field].min()),

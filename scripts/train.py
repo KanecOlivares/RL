@@ -38,7 +38,9 @@ def git_commit():
 
 
 def train(config_path=DEFAULT_CONFIG, *, timesteps=None, seed=None, resume=None,
-          output=ROOT / 'results/experiments'):
+          output=ROOT / 'results/experiments', plot=True, parent_experiment_id=None):
+    if parent_experiment_id is not None and resume is None:
+        raise ValueError('A parent experiment requires a source checkpoint')
     started_at = datetime.now(timezone.utc)
     config = load_config(config_path, timesteps=timesteps, seed=seed)
     experiment, training, logging = (config[key] for key in ('experiment', 'training', 'logging'))
@@ -49,10 +51,13 @@ def train(config_path=DEFAULT_CONFIG, *, timesteps=None, seed=None, resume=None,
     tensorboard_dir = str(logs / 'tensorboard') if logging['tensorboard'] else None
 
     with ExitStack() as stack:
-        env = IrrigationEnv(split=config['environment']['split'])
+        env = IrrigationEnv(split=config['environment']['split'], reward_config=config.get('reward'))
         stack.callback(env.close)
         # SB3 seeds Python, NumPy, PyTorch, and schedules the vector env reset seed.
         model = make_model(config, env, tensorboard_dir, resume)
+        if resume is not None and getattr(model, 'experiment_reward_config', env.reward_config) != env.reward_config:
+            raise ValueError('Resume requires the training reward configuration of the checkpoint')
+        model.experiment_reward_config = env.reward_config
         start_step = model.num_timesteps
         model.experiment_evaluation_trajectories = logging['evaluation_trajectories']
         initial_path = save_checkpoint(model, checkpoints)
@@ -112,6 +117,7 @@ def train(config_path=DEFAULT_CONFIG, *, timesteps=None, seed=None, resume=None,
             [callback.incomplete_episode['season']] if callback.incomplete_episode else [])),
         'training_wall_seconds': training_wall_seconds, 'failures': [],
         'resumed_from': str(Path(resume).resolve()) if resume is not None else None,
+        'parent_experiment_id': parent_experiment_id,
         'starting_checkpoint': str(initial_path.relative_to(run)),
         'effective_ppo': config['agent'], 'effective_device': str(model.device),
         'environment': config['environment'] | {
@@ -134,7 +140,8 @@ def train(config_path=DEFAULT_CONFIG, *, timesteps=None, seed=None, resume=None,
     }
     manifest['completed_at_utc'] = datetime.now(timezone.utc).isoformat()
     (run / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
-    plot_training(run)
+    if plot:
+        plot_training(run)
     return run
 
 
@@ -145,5 +152,7 @@ if __name__ == '__main__':
     parser.add_argument('--seed', type=int)
     parser.add_argument('--resume', type=Path)
     parser.add_argument('--output', type=Path, default=ROOT / 'results/experiments')
+    parser.add_argument('--skip-plots', action='store_true')
     args = parser.parse_args()
-    print(train(args.config, timesteps=args.timesteps, seed=args.seed, resume=args.resume, output=args.output))
+    print(train(args.config, timesteps=args.timesteps, seed=args.seed, resume=args.resume,
+                output=args.output, plot=not args.skip_plots))

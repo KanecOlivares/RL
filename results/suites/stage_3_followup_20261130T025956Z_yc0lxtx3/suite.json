@@ -1,0 +1,181 @@
+{
+  "suite_id": "stage_3_followup_20261130T025956Z_yc0lxtx3",
+  "source_suite": "results/suites/stage_3_4_20261130T023829Z_kqzb9huc",
+  "workers": 3,
+  "thread_limit_per_worker": 1,
+  "started_at_utc": "2026-11-30T02:59:56.365852+00:00",
+  "originals": {
+    "Control": {
+      "run": "results/experiments/ppo_baseline_v1_20261130T015047Z_h0gjflqa",
+      "evaluation": "results/experiments/ppo_baseline_v1_20261130T015047Z_h0gjflqa/rollouts/checkpoints_20261130T015311Z_yw2_kkkq"
+    },
+    "E2B": {
+      "run": "results/experiments/ppo_gamma_0999_20261130T024040Z_3exqnv66",
+      "evaluation": "results/experiments/ppo_gamma_0999_20261130T024040Z_3exqnv66/rollouts/checkpoints_20261130T024249Z_z7kau327"
+    },
+    "E1B": {
+      "run": "results/experiments/ppo_irrigation_weight_030_20261130T023830Z_8_qswqvq",
+      "evaluation": "results/experiments/ppo_irrigation_weight_030_20261130T023830Z_8_qswqvq/rollouts/checkpoints_20261130T024036Z_5rylksdl"
+    },
+    "E1C": {
+      "run": "results/experiments/ppo_irrigation_weight_050_20261130T023830Z_ai9ez9h1",
+      "evaluation": "results/experiments/ppo_irrigation_weight_050_20261130T023830Z_ai9ez9h1/rollouts/checkpoints_20261130T024037Z_8frnmxcw"
+    }
+  },
+  "jobs": {
+    "Control_42": {
+      "status": "complete",
+      "experiment_id": "Control",
+      "training_seed": 42,
+      "kind": "continuation",
+      "config": "results/suites/stage_3_followup_20261130T025956Z_yc0lxtx3/configs/Control_42.yaml",
+      "source_configuration": "results/experiments/ppo_baseline_v1_20261130T015047Z_h0gjflqa/config.yaml",
+      "run": "results/experiments/ppo_baseline_v1_stage3_continuation_20261130T025959Z_04e6fy5w",
+      "evaluation": "results/experiments/ppo_baseline_v1_stage3_continuation_20261130T025959Z_04e6fy5w/rollouts/checkpoints_20261130T030202Z_ax3b0id5",
+      "audit": "results/suites/stage_3_followup_20261130T025956Z_yc0lxtx3/audits/Control_42.json",
+      "execution_wall_seconds": 128.58307720799348
+    },
+    "E2B_42": {
+      "status": "complete",
+      "experiment_id": "E2B",
+      "training_seed": 42,
+      "kind": "continuation",
+      "config": "results/suites/stage_3_followup_20261130T025956Z_yc0lxtx3/configs/E2B_42.yaml",
+      "source_configuration": "results/experiments/ppo_gamma_0999_20261130T024040Z_3exqnv66/config.yaml",
+      "run": "results/experiments/ppo_gamma_0999_stage3_continuation_20261130T025959Z_ze3nem6u",
+      "evaluation": "results/experiments/ppo_gamma_0999_stage3_continuation_20261130T025959Z_ze3nem6u/rollouts/checkpoints_20261130T030202Z_xfif7qzi",
+      "audit": "results/suites/stage_3_followup_20261130T025956Z_yc0lxtx3/audits/E2B_42.json",
+      "execution_wall_seconds": 129.0974290830054
+    },
+    "E1B_42": {
+      "status": "complete",
+      "experiment_id": "E1B",
+      "training_seed": 42,
+      "kind": "continuation",
+      "config": "results/suites/stage_3_followup_20261130T025956Z_yc0lxtx3/configs/E1B_42.yaml",
+      "source_configuration": "results/experiments/ppo_irrigation_weight_030_20261130T023830Z_8_qswqvq/config.yaml",
+      "run": "results/experiments/ppo_irrigation_weight_030_stage3_continuation_20261130T025959Z_7q8zalru",
+      "evaluation": "results/experiments/ppo_irrigation_weight_030_stage3_continuation_20261130T025959Z_7q8zalru/rollouts/checkpoints_20261130T030202Z_bezt9gdx",
+      "audit": "results/suites/stage_3_followup_20261130T025956Z_yc0lxtx3/audits/E1B_42.json",
+      "execution_wall_seconds": 128.54832020800677
+    },
+    "E1C_42": {
+      "status": "complete",
+      "experiment_id": "E1C",
+      "training_seed": 42,
+      "kind": "continuation",
+      "config": "results/suites/stage_3_followup_20261130T025956Z_yc0lxtx3/configs/E1C_42.yaml",
+      "source_configuration": "results/experiments/ppo_irrigation_weight_050_20261130T023830Z_ai9ez9h1/config.yaml",
+      "run": "results/experiments/ppo_irrigation_weight_050_stage3_continuation_20261130T030208Z_8jr5s5_y",
+      "evaluation": "results/experiments/ppo_irrigation_weight_050_stage3_continuation_20261130T030208Z_8jr5s5_y/rollouts/checkpoints_20261130T030425Z_yh0kzhd9",
+      "audit": "results/suites/stage_3_followup_20261130T025956Z_yc0lxtx3/audits/E1C_42.json",
+      "execution_wall_seconds": 143.37327345799713
+    },
+    "Control_123": {
+      "status": "complete",
+      "experiment_id": "Control",
+      "training_seed": 123,
+      "kind": "independent",
+      "config": "results/suites/stage_3_followup_20261130T025956Z_yc0lxtx3/configs/Control_123.yaml",
+      "source_configuration": "results/experiments/ppo_baseline_v1_20261130T015047Z_h0gjflqa/config.yaml",
+      "run": "results/experiments/ppo_baseline_v1_stage3_seed_123_20261130T030208Z_k92_a7ni",
+      "evaluation": "results/experiments/ppo_baseline_v1_stage3_seed_123_20261130T030208Z_k92_a7ni/rollouts/checkpoints_20261130T030424Z_15kxtml_",
+      "audit": "results/suites/stage_3_followup_20261130T025956Z_yc0lxtx3/audits/Control_123.json",
+      "execution_wall_seconds": 142.25777520801057
+    },
+    "E2B_123": {
+      "status": "complete",
+      "experiment_id": "E2B",
+      "training_seed": 123,
+      "kind": "independent",
+      "config": "results/suites/stage_3_followup_20261130T025956Z_yc0lxtx3/configs/E2B_123.yaml",
+      "source_configuration": "results/experiments/ppo_gamma_0999_20261130T024040Z_3exqnv66/config.yaml",
+      "run": "results/experiments/ppo_gamma_0999_stage3_seed_123_20261130T030208Z_o2wp_dzs",
+      "evaluation": "results/experiments/ppo_gamma_0999_stage3_seed_123_20261130T030208Z_o2wp_dzs/rollouts/checkpoints_20261130T030425Z_pgi74oxt",
+      "audit": "results/suites/stage_3_followup_20261130T025956Z_yc0lxtx3/audits/E2B_123.json",
+      "execution_wall_seconds": 142.73619300000428
+    },
+    "E1B_123": {
+      "status": "complete",
+      "experiment_id": "E1B",
+      "training_seed": 123,
+      "kind": "independent",
+      "config": "results/suites/stage_3_followup_20261130T025956Z_yc0lxtx3/configs/E1B_123.yaml",
+      "source_configuration": "results/experiments/ppo_irrigation_weight_030_20261130T023830Z_8_qswqvq/config.yaml",
+      "run": "results/experiments/ppo_irrigation_weight_030_stage3_seed_123_20261130T030430Z_44f_p844",
+      "evaluation": "results/experiments/ppo_irrigation_weight_030_stage3_seed_123_20261130T030430Z_44f_p844/rollouts/checkpoints_20261130T030702Z__55cerbm",
+      "audit": "results/suites/stage_3_followup_20261130T025956Z_yc0lxtx3/audits/E1B_123.json",
+      "execution_wall_seconds": 159.62428187500336
+    },
+    "E1C_123": {
+      "status": "complete",
+      "experiment_id": "E1C",
+      "training_seed": 123,
+      "kind": "independent",
+      "config": "results/suites/stage_3_followup_20261130T025956Z_yc0lxtx3/configs/E1C_123.yaml",
+      "source_configuration": "results/experiments/ppo_irrigation_weight_050_20261130T023830Z_ai9ez9h1/config.yaml",
+      "run": "results/experiments/ppo_irrigation_weight_050_stage3_seed_123_20261130T030431Z__75lqdcd",
+      "evaluation": "results/experiments/ppo_irrigation_weight_050_stage3_seed_123_20261130T030431Z__75lqdcd/rollouts/checkpoints_20261130T030704Z_mwbeyi3n",
+      "audit": "results/suites/stage_3_followup_20261130T025956Z_yc0lxtx3/audits/E1C_123.json",
+      "execution_wall_seconds": 160.67681404200266
+    },
+    "Control_456": {
+      "status": "complete",
+      "experiment_id": "Control",
+      "training_seed": 456,
+      "kind": "independent",
+      "config": "results/suites/stage_3_followup_20261130T025956Z_yc0lxtx3/configs/Control_456.yaml",
+      "source_configuration": "results/experiments/ppo_baseline_v1_20261130T015047Z_h0gjflqa/config.yaml",
+      "run": "results/experiments/ppo_baseline_v1_stage3_seed_456_20261130T030431Z_zyx7n0yf",
+      "evaluation": "results/experiments/ppo_baseline_v1_stage3_seed_456_20261130T030431Z_zyx7n0yf/rollouts/checkpoints_20261130T030701Z_7wic4t11",
+      "audit": "results/suites/stage_3_followup_20261130T025956Z_yc0lxtx3/audits/Control_456.json",
+      "execution_wall_seconds": 157.44950558299024
+    },
+    "E2B_456": {
+      "status": "complete",
+      "experiment_id": "E2B",
+      "training_seed": 456,
+      "kind": "independent",
+      "config": "results/suites/stage_3_followup_20261130T025956Z_yc0lxtx3/configs/E2B_456.yaml",
+      "source_configuration": "results/experiments/ppo_gamma_0999_20261130T024040Z_3exqnv66/config.yaml",
+      "run": "results/experiments/ppo_gamma_0999_stage3_seed_456_20261130T030708Z_1ms1cyxf",
+      "evaluation": "results/experiments/ppo_gamma_0999_stage3_seed_456_20261130T030708Z_1ms1cyxf/rollouts/checkpoints_20261130T030925Z_ivipqv9b",
+      "audit": "results/suites/stage_3_followup_20261130T025956Z_yc0lxtx3/audits/E2B_456.json",
+      "execution_wall_seconds": 142.6484372499981
+    },
+    "E1B_456": {
+      "status": "complete",
+      "experiment_id": "E1B",
+      "training_seed": 456,
+      "kind": "independent",
+      "config": "results/suites/stage_3_followup_20261130T025956Z_yc0lxtx3/configs/E1B_456.yaml",
+      "source_configuration": "results/experiments/ppo_irrigation_weight_030_20261130T023830Z_8_qswqvq/config.yaml",
+      "run": "results/experiments/ppo_irrigation_weight_030_stage3_seed_456_20261130T030710Z_lqpsqetu",
+      "evaluation": "results/experiments/ppo_irrigation_weight_030_stage3_seed_456_20261130T030710Z_lqpsqetu/rollouts/checkpoints_20261130T030932Z_x74ff2b_",
+      "audit": "results/suites/stage_3_followup_20261130T025956Z_yc0lxtx3/audits/E1B_456.json",
+      "execution_wall_seconds": 147.34644424999715
+    },
+    "E1C_456": {
+      "status": "complete",
+      "experiment_id": "E1C",
+      "training_seed": 456,
+      "kind": "independent",
+      "config": "results/suites/stage_3_followup_20261130T025956Z_yc0lxtx3/configs/E1C_456.yaml",
+      "source_configuration": "results/experiments/ppo_irrigation_weight_050_20261130T023830Z_ai9ez9h1/config.yaml",
+      "run": "results/experiments/ppo_irrigation_weight_050_stage3_seed_456_20261130T030712Z_gkkfywtd",
+      "evaluation": "results/experiments/ppo_irrigation_weight_050_stage3_seed_456_20261130T030712Z_gkkfywtd/rollouts/checkpoints_20261130T030936Z_r8ztwbp7",
+      "audit": "results/suites/stage_3_followup_20261130T025956Z_yc0lxtx3/audits/E1C_456.json",
+      "execution_wall_seconds": 149.17341200000374
+    }
+  },
+  "continuation_caveat": "Checkpoint resumption preserves PPO parameters and optimizer state. Simulator episodes, rollout buffers and random streams restart. The continuation may follow a different trajectory from uninterrupted 204,800-step training.",
+  "archive_analysis_wall_seconds": 1.9392452909960411,
+  "archive_analysis": "results/suites/stage_3_followup_20261130T025956Z_yc0lxtx3/archive_analysis",
+  "reference_observations": "results/suites/stage_3_followup_20261130T025956Z_yc0lxtx3/archive_analysis/reference_observations.csv",
+  "reference_observations_sha256": "d81a8154f6a4d143a687e8f9f9b2a82a8ded73b2a53d80ab5e97aa66ec45b538",
+  "training_evaluation_audit_wall_seconds": 583.4065139159939,
+  "source_files_checked": 521,
+  "source_files_unchanged": true,
+  "execution_wall_seconds": 585.5549600410013,
+  "completed_at_utc": "2026-11-30T03:09:41.926745+00:00"
+}

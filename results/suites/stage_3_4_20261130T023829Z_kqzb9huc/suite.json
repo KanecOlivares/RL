@@ -1,0 +1,77 @@
+{
+  "suite_id": "stage_3_4_20261130T023829Z_kqzb9huc",
+  "started_at_utc": "2026-11-30T02:38:29.526289+00:00",
+  "workers": 3,
+  "control": "results/experiments/ppo_baseline_v1_20261130T015047Z_h0gjflqa",
+  "control_evaluation": "results/experiments/ppo_baseline_v1_20261130T015047Z_h0gjflqa/rollouts/checkpoints_20261130T015311Z_yw2_kkkq",
+  "variants": {
+    "E1A": {
+      "status": "complete",
+      "config": "configs/experiments/stage_3_4/irrigation_weight_020.yaml",
+      "run": "results/experiments/ppo_irrigation_weight_020_20261130T023830Z_4i1qn5jg",
+      "evaluation": "results/experiments/ppo_irrigation_weight_020_20261130T023830Z_4i1qn5jg/rollouts/checkpoints_20261130T024036Z_4453zkun",
+      "execution_wall_seconds": 130.05615274999582
+    },
+    "E1B": {
+      "status": "complete",
+      "config": "configs/experiments/stage_3_4/irrigation_weight_030.yaml",
+      "run": "results/experiments/ppo_irrigation_weight_030_20261130T023830Z_8_qswqvq",
+      "evaluation": "results/experiments/ppo_irrigation_weight_030_20261130T023830Z_8_qswqvq/rollouts/checkpoints_20261130T024036Z_5rylksdl",
+      "execution_wall_seconds": 129.51711666698975
+    },
+    "E1C": {
+      "status": "complete",
+      "config": "configs/experiments/stage_3_4/irrigation_weight_050.yaml",
+      "run": "results/experiments/ppo_irrigation_weight_050_20261130T023830Z_ai9ez9h1",
+      "evaluation": "results/experiments/ppo_irrigation_weight_050_20261130T023830Z_ai9ez9h1/rollouts/checkpoints_20261130T024037Z_8frnmxcw",
+      "execution_wall_seconds": 130.2737179579999
+    },
+    "E2A": {
+      "status": "complete",
+      "config": "configs/experiments/stage_3_4/gamma_095.yaml",
+      "run": "results/experiments/ppo_gamma_095_20261130T024040Z_vrpkepnp",
+      "evaluation": "results/experiments/ppo_gamma_095_20261130T024040Z_vrpkepnp/rollouts/checkpoints_20261130T024250Z_x3j008xw",
+      "execution_wall_seconds": 134.32156358299835
+    },
+    "E2B": {
+      "status": "complete",
+      "config": "configs/experiments/stage_3_4/gamma_0999.yaml",
+      "run": "results/experiments/ppo_gamma_0999_20261130T024040Z_3exqnv66",
+      "evaluation": "results/experiments/ppo_gamma_0999_20261130T024040Z_3exqnv66/rollouts/checkpoints_20261130T024249Z_z7kau327",
+      "execution_wall_seconds": 133.2434244999895
+    },
+    "E3A": {
+      "status": "complete",
+      "config": "configs/experiments/stage_3_4/entropy_0001.yaml",
+      "run": "results/experiments/ppo_entropy_0001_20261130T024041Z_qphmzcm7",
+      "evaluation": "results/experiments/ppo_entropy_0001_20261130T024041Z_qphmzcm7/rollouts/checkpoints_20261130T024250Z_x3fsf255",
+      "execution_wall_seconds": 133.805820959009
+    },
+    "E3B": {
+      "status": "complete",
+      "config": "configs/experiments/stage_3_4/entropy_001.yaml",
+      "run": "results/experiments/ppo_entropy_001_20261130T024254Z_4ek3jo01",
+      "evaluation": "results/experiments/ppo_entropy_001_20261130T024254Z_4ek3jo01/rollouts/checkpoints_20261130T024445Z_smcnzeir",
+      "execution_wall_seconds": 114.69333883399668
+    }
+  },
+  "stochastic": {
+    "status": "complete",
+    "seeds": [
+      101,
+      202,
+      303,
+      404,
+      505
+    ],
+    "checkpoints": [
+      20480,
+      30720,
+      40960,
+      102400
+    ],
+    "evaluation": "results/suites/stage_3_4_20261130T023829Z_kqzb9huc/rollouts/stochastic_checkpoints_20261130T024254Z_uv9695q4"
+  },
+  "execution_wall_seconds": 379.7544980829989,
+  "completed_at_utc": "2026-11-30T02:44:49.285601+00:00"
+}

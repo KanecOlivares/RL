@@ -28,7 +28,15 @@ def close(a, b):
     return np.allclose(a, b, rtol=1e-6, atol=1e-7, equal_nan=True)
 
 
-def checkpoint_audit(run, manifest, config, ppo):
+def policy_fingerprint(weights):
+    fingerprint = sha256()
+    for key, tensor in sorted(weights.items()):
+        fingerprint.update(key.encode())
+        fingerprint.update(tensor.detach().cpu().numpy().tobytes())
+    return fingerprint.hexdigest()
+
+
+def checkpoint_audit(run, manifest, config, ppo, *, unique_policies=False, initial_policy=None):
     inventory = discover_checkpoints(run)
     start, end = (manifest[key] for key in ('starting_timestep', 'ending_timestep'))
     rollout = config['agent']['n_steps']
@@ -53,16 +61,21 @@ def checkpoint_audit(run, manifest, config, ppo):
                        rollout % config['agent']['batch_size'] == 0)
         optimizer_ok = expected_epochs is not None and (
             not optimizer if expected_epochs == 0 else bool(optimizer) and
-            (not full_epochs or manifest['resumed_from'] or
+            (not full_epochs or
              all(int(state['step']) == expected_epochs * (rollout // config['agent']['batch_size'])
                  for state in optimizer.values())))
         checks[f'checkpoint_{step}_post_update'] = (
             data['num_timesteps'] == step and data['_n_updates'] == expected_epochs and optimizer_ok)
+        if unique_policies:
+            checks[f'checkpoint_{step}_effective_settings'] = (
+                data['experiment_agent_config'] == config['agent'] and data['seed'] == manifest['seed'] and
+                data.get('experiment_reward_config', manifest['environment']['reward']) == manifest['environment']['reward']
+            )
         last_policy = weights['policy']
-        fingerprint = sha256()
-        for tensor in last_policy.values():
-            fingerprint.update(tensor.detach().cpu().numpy().tobytes())
-        fingerprints.add(fingerprint.digest())
+        fingerprint = policy_fingerprint(last_policy)
+        fingerprints.add(fingerprint)
+        if step == start and initial_policy is not None:
+            checks['initial_policy_matches_control'] = fingerprint == initial_policy
     final = run / 'checkpoints/final_model.zip'
     if final.exists() and inventory.get(end) != final and max(inventory) == end:
         data, weights, _ = load_from_zip_file(final, device='cpu')
@@ -70,7 +83,7 @@ def checkpoint_audit(run, manifest, config, ppo):
         checks['final_alias_matches_numbered_policy'] = (
             data['num_timesteps'] == end and policy.keys() == last_policy.keys() and
             all(torch.equal(policy[key], last_policy[key]) for key in policy))
-    if manifest['experiment_name'] == 'ppo_baseline_v1':
+    if unique_policies or manifest['experiment_name'] == 'ppo_baseline_v1':
         checks['unique_checkpoint_policies'] = len(fingerprints) == len(inventory) == 11
     return checks, updates
 
@@ -164,7 +177,8 @@ def trajectory_checks(daily, episodes, manifest, *, keys=('episode_id',), traini
     return checks
 
 
-def audit(run, manifest, daily, episodes, ppo, evaluation_daily, evaluation_episodes):
+def audit(run, manifest, daily, episodes, ppo, evaluation_daily, evaluation_episodes,
+          *, unique_policies=False, initial_policy=None):
     config = yaml.safe_load((run / 'config.yaml').read_text())
     validate_columns(ppo, PPO_FIELDS, 'PPO metrics')
     start, end = (manifest[key] for key in ('starting_timestep', 'ending_timestep'))
@@ -214,7 +228,8 @@ def audit(run, manifest, daily, episodes, ppo, evaluation_daily, evaluation_epis
     initial = evaluation_daily[evaluation_daily.day == 1]
     checks['evaluation_fixed_initial_states'] = bool(initial.groupby('season')[[
         f'obs_before_{name}' for name in OBSERVATIONS]].nunique().eq(1).all().all())
-    checkpoint_checks, updates = checkpoint_audit(run, manifest, config, ppo)
+    checkpoint_checks, updates = checkpoint_audit(
+        run, manifest, config, ppo, unique_policies=unique_policies, initial_policy=initial_policy)
     checks.update(checkpoint_checks)
     checks = {key: bool(value) for key, value in checks.items()}
     return dict(passed=all(checks.values()), checks=checks,

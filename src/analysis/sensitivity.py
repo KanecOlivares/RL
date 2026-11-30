@@ -41,16 +41,23 @@ def select_references(evaluation, maturity_days):
     return references
 
 
-def sensitivity(checkpoints, training, evaluation, manifest, grid_size=50):
+def sensitivity_grids(training, grid_size):
     if grid_size < 2:
         raise ValueError('Sensitivity grid must contain at least two points')
-    environment = manifest['environment']
-    maximum = environment['max_irrigation_mm']
-    references = select_references(evaluation, environment['crop_parameters']['MaturityCD'])
     grids = {}
     for i, (feature, column) in enumerate(zip(OBSERVATIONS, BEFORE, strict=True)):
         bounds = (0, 1) if i < 3 else (training[column].min(), training[column].max())
         grids[feature] = np.linspace(*bounds, grid_size, dtype=np.float32)
+    return grids
+
+
+def sensitivity(checkpoints, training, evaluation, manifest, grid_size=50, *, references=None, grids=None):
+    environment = manifest['environment']
+    maximum = environment['max_irrigation_mm']
+    if references is None:
+        references = select_references(evaluation, environment['crop_parameters']['MaturityCD'])
+    if grids is None:
+        grids = sensitivity_grids(training, grid_size)
     rows, summaries = [], []
     for checkpoint, path in checkpoints.items():
         model = PPO.load(path, device='cpu')

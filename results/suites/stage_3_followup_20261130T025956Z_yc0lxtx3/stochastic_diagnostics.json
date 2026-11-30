@@ -1,0 +1,18 @@
+{
+  "E2B_456": {
+    "status": "complete",
+    "evaluation": "results/suites/stage_3_followup_20261130T025956Z_yc0lxtx3/stochastic_rollouts/E2B_456/stochastic_checkpoints_20261130T030957Z_im4rqjff"
+  },
+  "E1B_123": {
+    "status": "complete",
+    "evaluation": "results/suites/stage_3_followup_20261130T025956Z_yc0lxtx3/stochastic_rollouts/E1B_123/stochastic_checkpoints_20261130T030957Z_mx3xk6y5"
+  },
+  "E1C_123": {
+    "status": "complete",
+    "evaluation": "results/suites/stage_3_followup_20261130T025956Z_yc0lxtx3/stochastic_rollouts/E1C_123/stochastic_checkpoints_20261130T030957Z_tvz6kz6y"
+  },
+  "E1C_456": {
+    "status": "complete",
+    "evaluation": "results/suites/stage_3_followup_20261130T025956Z_yc0lxtx3/stochastic_rollouts/E1C_456/stochastic_checkpoints_20261130T031004Z_3zcnch36"
+  }
+}
