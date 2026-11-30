@@ -16,7 +16,6 @@ The goal is not only to train an agent, but also to investigate its learning pro
 
 AquaCrop 3.1.2 now drives a daily `IrrigationEnv` with validated AZMet weather,
 configurable rewards, strict season splits, and four diagnostic irrigation policies.
-No PPO training has been implemented.
 
 ```sh
 python3 -m venv .venv
@@ -27,7 +26,7 @@ python -m pytest -q
 python -m scripts.validate_environment
 ```
 
-See [the implemented design and assumptions](docs/stage-1-environment.md),
+See [the implemented design and assumptions](docs/stage1/stage-1-environment.md),
 [environment configuration](configs/environment.yaml), and
 [diagnostic results](results/logs/2021-2022_summary.csv).
 
@@ -36,18 +35,25 @@ The incomplete 2020–2021 window is excluded without imputation. Training uses
 published-parameter-based approximation with documented inherited defaults and
 uncalibrated assumptions. Default maturity is 100 days, with a 120-day episode cap.
 
-## Stage 2: Creation of the RL Agent
+## Stage 2: PPO Infrastructure
 
-**Objective:** Establish a PPO agent capable of learning irrigation decisions through interaction with the environment.
+Stable-Baselines3 PPO trains a continuous irrigation policy against the Stage 1
+environment. The baseline uses separate two-layer actor and critic networks with
+64 Tanh units per layer. The configuration in [configs/ppo.yaml](configs/ppo.yaml)
+defaults to seed 42, one CPU environment, and two 1,024-step optimization cycles.
 
-- [ ] Implement PPO using Stable-Baselines3 and PyTorch.
-- [ ] Connect the agent to the environment and verify observation and action compatibility.
-- [ ] Establish initial training hyperparameters, observation scaling, and reproducible random seeds.
-- [ ] Make reward weights and training parameters configurable.
-- [ ] Run a short training experiment to verify that the agent can complete episodes, receive rewards, and update its policy.
-- [ ] Implement model saving, loading, and checkpointing.
+Use Python 3.12.2 for the verified setup. Install the dependencies above, then
+run from the repository root.
 
-**Deliverable:** A functioning PPO training pipeline and an initial saved agent. Performance optimization is not the priority at this stage.
+```sh
+python -m scripts.train --config configs/ppo.yaml
+python -m pytest -q
+```
+
+Each run writes its effective configuration, learning metrics, trajectories,
+checkpoints, and plots under `results/experiments/`. See the
+[Stage 2 guide](docs/stage-2-agent.md) for evaluation, resuming training,
+TensorBoard, and metric definitions.
 
 ## Stage 3: Training, Logging & Visualization
 
@@ -154,4 +160,4 @@ intelligent-irrigation/
 
 The project is limited to simulated lettuce growth under historical Yuma weather conditions. Simulated growth is not measured crop yield, and results may not transfer to agricultural fields without calibration and real-world validation. PPO is not assumed to outperform traditional irrigation strategies.
 
-Stage 1 parameters, season splits, irrigation limits, and reward weights are documented in `configs/` and the Stage 1 implementation guide. Later training budgets and infrastructure remain planned work.
+Stage 1 parameters, season splits, irrigation limits, and reward weights are documented in `configs/` and the Stage 1 implementation guide. Stage 3 covers longer experiments and analysis of learned behavior.

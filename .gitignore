@@ -5,3 +5,4 @@ __pycache__/
 .cache/
 .DS_Store
 *.md
+!/docs/stage-2-agent.md

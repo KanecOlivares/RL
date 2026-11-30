@@ -1,0 +1,9 @@
+{
+  "checkpoint": "/Users/kanecolivares/Desktop/AI/RL/results/experiments/ppo_baseline_20261129T213445Z_cq46iv0e/checkpoints/model_000000_steps.zip",
+  "checkpoint_timestep": 0,
+  "season": "2021-2022",
+  "split": "train",
+  "mode": "deterministic",
+  "seed": 42,
+  "daily_trajectories": true
+}
